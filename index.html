@@ -232,7 +232,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body>
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.17 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.18 판</span></p>
 </header>
 
 <section class="band" style="padding-top:0;padding-bottom:0" aria-label="처음 쓰는 분">
@@ -245,7 +245,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <div id="qHist"></div>
     <div class="qadd"><input id="qhM" type="month" min="2015-01" max="2035-12" aria-label="바뀐 달"><select id="qhR" aria-label="새 휴무일"><option value="0">일</option><option value="1">월</option><option value="2">화</option><option value="3">수</option><option value="4">목</option><option value="5">금</option><option value="6">토</option></select><select id="qhJ" aria-label="새 주휴일"><option value="0">일</option><option value="1">월</option><option value="2">화</option><option value="3">수</option><option value="4">목</option><option value="5">금</option><option value="6">토</option></select><button type="button" id="qhAdd">추가</button></div>
     <p class="qhn">바뀐 달과 새 휴무일·주휴일을 고르고 추가를 누르세요. 그 달 1일부터 새 요일로 계산합니다. 여러 번 바뀌었으면 여러 번 추가하면 됩니다.</p></details>
-  <div class="qr"><span class="qn" id="qn3">3</span><label>근무 형태<small id="qFirstM"></small></label><div style="display:grid;gap:6px"><select id="qFix" aria-label="근무 형태"><option value="">오전·오후 번갈아</option><option value="am">오전만</option><option value="pm">오후만</option></select><label id="qFixFromL" style="font-size:12.5px;font-weight:400;color:var(--mute)">언제부터 (비우면 처음부터)<input id="qFixFrom" type="month" min="2020-01" max="2035-12" style="margin-top:3px"></label><div class="seg" id="qFirst"><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div></div></div>
+  <div class="qr"><span class="qn" id="qn3">3</span><label>근무 형태<small id="qFirstM"></small></label><div style="display:grid;gap:6px"><select id="qFix" aria-label="근무 형태"><option value="">오전·오후 번갈아</option><option value="am">오전만</option><option value="pm">오후만</option></select><label id="qFixFromL" style="font-size:12.5px;font-weight:400;color:var(--mute)">언제부터 (비우면 처음부터)<input id="qFixFrom" type="month" min="2020-01" max="2035-12" style="margin-top:3px"></label><div class="seg" id="qFirst" hidden><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div></div></div>
   <div class="qr"><span class="qn" id="qn4">4</span><label>통상임금 소송<small>참여한 것에 체크</small></label><span></span>
     <div class="qsg"><label><input type="checkbox" data-k="c1"> 1차 (처음 참여)</label><label><input type="checkbox" data-k="c1a"> 1차 추가 (공백구간)</label><label><input type="checkbox" data-k="c2"> 2차</label></div></div>
   <div class="qres"><div><p>이번 달 예상 급여 (세전)</p><b id="qPay">-</b></div><div><p>내 소급분 합계 <span id="qMeth"></span></p><b id="qSg">-</b></div></div>
@@ -465,7 +465,8 @@ function shiftMap(y,m,start){const n=new Date(y,m+1,0).getDate(),r={},ff=st.set.
 function startShift(y,m){let cy=2024,cm=0,s='am';const tk=y*12+m;if(tk<cy*12+cm){const mm=st.m[`${y}-${pad(m+1)}`];return isFirstSet(mm)?mm.first:'am';}
   for(;;){const mm=st.m[`${cy}-${pad(cm+1)}`];if(isFirstSet(mm))s=mm.first;if(cy*12+cm===tk)return s;
     const info=shiftMap(cy,cm,s);let ny=cy,nm=cm+1;if(nm>11){nm=0;ny++;}
-    const L=info.last||s,cont=dtypeAt(cy,cm,info.n)==='work'&&dtypeAt(ny,nm,1)==='work';
+    let L=info.last||s;{const md=(st.m[`${cy}-${pad(cm+1)}`]||{}).d||{};for(let d=info.n;d>=1;d--){if(dtypeAt(cy,cm,d)==='work'){const e=md[d];if(e&&(e.s==='am'||e.s==='pm'))L=e.s;break;}}}
+    const cont=dtypeAt(cy,cm,info.n)==='work'&&dtypeAt(ny,nm,1)==='work';
     s=info.last?(cont?L:flip(L)):s;cy=ny;cm=nm;}}
 function autoShift(){return shiftMap(Y,M,startShift(Y,M)).r;}
 function eff(d,auto){const e=monR().d[d];const t=dtype(d);if(e&&e.s)return e.s;return t==='work'?auto[d]:'off';}
@@ -641,7 +642,7 @@ function syncQS(){try{
   const DN=DOW;$('qJoin').value=st.set.join||'';$('qJoinDay').value=st.set.joinDay>=1?st.set.joinDay:'';
   $('qRest').value=String(st.set.rest);$('qJuhu').value=String(st.set.juhu);const HH=[...(st.set.hist||[])].sort((a,b)=>a.from<b.from?-1:1);$('qHist').innerHTML=HH.map(h=>`<div class="qhr"><span>${h.from.slice(0,7).replace('-','.')}부터 <b>${DOW[h.rest]} 휴무 · ${DOW[h.juhu]} 주휴</b></span><button type="button" data-qdel="${h.from}">삭제</button></div>`).join('');$('qHistN').textContent=HH.length?`(${HH.length}번)`:'';if(HH.length&&!$('qHistBox').dataset.init){$('qHistBox').open=true;}$('qHistBox').dataset.init='1';
   const fs=startShift(Y,M),fset=isFirstSet(st.m[mk()]);document.querySelectorAll('#qFirst button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===fs)));
-  const fx=st.set.fix||'',ff=st.set.fixFrom||'',on=!!fx&&(!ff||Y*12+M>=(+ff.slice(0,4))*12+(+ff.slice(5,7))-1);$('qFix').value=fx;$('qFixFromL').hidden=!fx;$('qFixFrom').value=ff;$('qFirst').hidden=on;$('qFirstM').textContent=fx?(ff?`${ff.replace('-','.')}부터 ${fx==='am'?'오전':'오후'}만, 그 전은 번갈아`:'매일 같은 근무'):`번갈아면 ${Y}.${M+1} 첫 주 고르기`;const fr=document.querySelector('.firstrow');if(fr)fr.hidden=on;
+  const fx=st.set.fix||'',ff=st.set.fixFrom||'',on=!!fx&&(!ff||Y*12+M>=(+ff.slice(0,4))*12+(+ff.slice(5,7))-1);$('qFix').value=fx;$('qFixFromL').hidden=!fx;$('qFixFrom').value=ff;$('qFirst').hidden=true;$('qFirstM').textContent=fx?(ff?`${ff.replace('-','.')}부터 ${fx==='am'?'오전':'오후'}만, 그 전은 번갈아`:'매일 같은 근무'):'번갈아면 달력 바로 위 "이 달 첫 근무 주"에서 오전·오후 고르기';const fr=document.querySelector('.firstrow');if(fr)fr.hidden=on;
   const pk=st.set.sgPick||[];document.querySelectorAll('.qsg input').forEach(e=>e.checked=pk.includes(e.dataset.k));
   $('qn1').classList.toggle('ok',!!st.set.join);$('qn2').classList.toggle('ok',!!st.set.restOk);$('qn3').classList.toggle('ok',fset||!!st.set.fix);$('qn4').classList.toggle('ok',pk.length>0);
   $('qPay').textContent=$('total').textContent;

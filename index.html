@@ -215,6 +215,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .qs .qres b{display:block;font-size:19px;color:var(--ink);white-space:nowrap}
 .qs .qfoot{font-size:13.5px;color:var(--mute);margin:10px 0 0;line-height:1.5}
 .qs .qfoot a{color:var(--blue)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -229,7 +230,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <p class="qsub">아래 4가지만 고르면 급여와 통상임금 소급분이 자동으로 나옵니다. <b>입사 연월</b>만 넣어도 호봉·시급·상여가 정해지고, 소송 기간 중 입사한 달부터 소급분이 계산됩니다. 소급분은 <b>상여를 받은 달 기준</b>이라, 상여가 나오기 시작하는 입사 6개월 뒤부터 실제 금액이 생깁니다. 나머지 칸은 안 건드려도 됩니다.</p>
   <div class="qr"><span class="qn" id="qn1">1</span><label for="qJoin">입사 연월<small>호봉·시급·소급분 자동</small></label><input id="qJoin" type="month" min="1980-01" max="2035-12"></div>
   <div class="qr"><span class="qn" id="qn2">2</span><label>쉬는 요일<small>휴무일 · 주휴일</small></label><div class="two"><select id="qRest" aria-label="휴무일"></select><select id="qJuhu" aria-label="주휴일"></select></div></div>
-  <div class="qr"><span class="qn" id="qn3">3</span><label>첫 근무 주<small id="qFirstM"></small></label><div class="seg" id="qFirst"><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div></div>
+  <div class="qr"><span class="qn" id="qn3">3</span><label>근무 형태<small id="qFirstM"></small></label><div style="display:grid;gap:6px"><select id="qFix" aria-label="근무 형태"><option value="">오전·오후 번갈아</option><option value="am">오전만</option><option value="pm">오후만</option></select><label id="qFixFromL" style="font-size:12.5px;font-weight:400;color:var(--mute)">언제부터 (비우면 처음부터)<input id="qFixFrom" type="month" min="2020-01" max="2035-12" style="margin-top:3px"></label><div class="seg" id="qFirst"><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div></div></div>
   <div class="qr"><span class="qn" id="qn4">4</span><label>통상임금 소송<small>참여한 것에 체크</small></label><span></span>
     <div class="qsg"><label><input type="checkbox" data-k="c1"> 1차 (처음 참여)</label><label><input type="checkbox" data-k="c1a"> 1차 추가 (공백구간)</label><label><input type="checkbox" data-k="c2"> 2차</label></div></div>
   <div class="qres"><div><p>이번 달 예상 급여 (세전)</p><b id="qPay">-</b></div><div><p>내 소급분 합계 <span id="qMeth"></span></p><b id="qSg">-</b></div></div>
@@ -346,7 +347,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <h3 style="font-size:17px;margin:14px 0 4px">소송별로 보면</h3>
   <div style="overflow-x:auto"><table class="ytab"><thead><tr><th>소송</th><th>소급분 <small>(선택한 방식)</small></th></tr></thead><tbody id="sgCases"></tbody></table></div>
   <div class="sgf"><div class="r"><label for="sg2To">2차 소송 끝 달<small>청구 기간이 늘어나면 바꾸세요</small></label><input id="sg2To" type="month" min="2025-01" max="2035-12"></div></div>
-  <p class="note" style="margin:4px 0 14px">1차는 서울매일버스로 넘어온 2021.5.1부터입니다(그 전 신수 시절은 그 회사에 청구하지 않아 제외). 2021년 5월 말 상여(3~4월분)도 신수 몫으로 보고 빼서, 7월 말 상여(5~6월분)부터 들어갑니다. 1차는 2024.12.19 대법원 판결 이전 기간이라, 그날 전에 소송을 낸 1차 처음 참여자는 새 법리 예외를 받을 여지가 있고, 1차 원고에서 빠져 추가 소송(공백구간)으로 들어간 사람은 구법리로 다퉈 불리합니다. 참여한 소송에 체크하면 맨 아래에 합계가 나옵니다. 이자는 각 급여일(다음 달 13일)부터 오늘까지 연 6%로 어림한 값입니다(판결 뒤에는 보통 연 12%). 1차 처음 참여와 1차 추가는 기간이 겹쳐 둘 중 하나만 체크됩니다.</p>
+  <p class="note" style="margin:4px 0 14px">1차는 서울매일버스로 넘어온 2021.5.1부터입니다(그 전 신수 시절은 그 회사에 청구하지 않아 제외). 2021년 5월 말 상여(3~4월분)도 신수 몫으로 보고 빼서, 7월 말 상여(5~6월분)부터 들어갑니다. 1차는 2024.12.19 대법원 판결 이전 기간입니다. 그 판결은 선고일 이전 기간에는 옛 법리를 쓰되 그날 이미 소송 중이던 사건에는 새 법리를 적용하므로, 그 전에 소송을 낸 1차(처음 참여)는 새 법리를 적용받고, 그 뒤에 낸 1차 추가 소송(공백구간)은 옛 법리로 다퉈 불리합니다. 참여한 소송에 체크하면 맨 아래에 합계가 나옵니다. 이자는 각 급여일(다음 달 13일)부터 오늘까지 연 6%로 어림한 값입니다(판결 뒤에는 보통 연 12%). 1차 처음 참여와 1차 추가는 기간이 겹쳐 둘 중 하나만 체크됩니다.</p>
   <div class="sgf">
     <label class="ck"><input id="sgInt" type="checkbox"> 지연이자 (연 6%, 오늘까지) 같이 보기</label>
   </div>
@@ -442,7 +443,7 @@ function ndays(){return new Date(Y,M+1,0).getDate();}
 function dtypeAt(y,m,d){const w=new Date(y,m,d).getDay(),r=restFor(y,m,d);if(w===+r.rest)return 'rest';if(w===+r.juhu)return 'juhu';return 'work';}
 const flip=s=>s==='am'?'pm':'am';
 function isFirstSet(mm){return !!mm&&!!mm.firstSet;}
-function shiftMap(y,m,start){const n=new Date(y,m+1,0).getDate(),r={};let blk=-1,prev=false,last=null;for(let d=1;d<=n;d++){const w=dtypeAt(y,m,d)==='work';if(w&&!prev)blk++;if(w){r[d]=blk%2===0?start:flip(start);last=r[d];}prev=w;}return {r,last,n};}
+function shiftMap(y,m,start){const n=new Date(y,m+1,0).getDate(),r={},ff=st.set.fixFrom,fx=st.set.fix&&(!ff||y*12+m>=(+ff.slice(0,4))*12+(+ff.slice(5,7))-1)?st.set.fix:'';let blk=-1,prev=false,last=null;for(let d=1;d<=n;d++){const w=dtypeAt(y,m,d)==='work';if(w&&!prev)blk++;if(w){r[d]=fx==='am'||fx==='pm'?fx:(blk%2===0?start:flip(start));last=r[d];}prev=w;}return {r,last,n};}
 function startShift(y,m){let cy=2024,cm=0,s='am';const tk=y*12+m;if(tk<cy*12+cm){const mm=st.m[`${y}-${pad(m+1)}`];return isFirstSet(mm)?mm.first:'am';}
   for(;;){const mm=st.m[`${cy}-${pad(cm+1)}`];if(isFirstSet(mm))s=mm.first;if(cy*12+cm===tk)return s;
     const info=shiftMap(cy,cm,s);let ny=cy,nm=cm+1;if(nm>11){nm=0;ny++;}
@@ -565,7 +566,7 @@ function renderOut(){
   document.querySelectorAll('#mdetail details').forEach((d,i)=>{if(openD[i])d.open=true;});
 }
 
-function setSum(){const s=st.set;$('setSum').textContent=`${s.join?'입사 '+s.join.replace('-','.')+' · ':''}${hobAt(Y,M)}호봉 · 시급 ${fmt(wage())}원 · ${DOW[restFor(Y,M,1).rest]} 휴무 · ${DOW[restFor(Y,M,1).juhu]} 주휴 · 야간 ${s.night==='23'?'2·3h':'1·2h'}`;}
+function setSum(){const s=st.set;$('setSum').textContent=`${s.join?'입사 '+s.join.replace('-','.')+' · ':''}${hobAt(Y,M)}호봉 · 시급 ${fmt(wage())}원 · ${DOW[restFor(Y,M,1).rest]} 휴무 · ${DOW[restFor(Y,M,1).juhu]} 주휴${s.fix?` · ${s.fix==='am'?'오전만':'오후만'}${s.fixFrom?`(${s.fixFrom.replace('-','.')}~)`:''}`:''} · 야간 ${s.night==='23'?'2·3h':'1·2h'}`;}
 function renderYear(){
   const sy=Y,sm=M,yy=Y;let pay=0,bon=0,rows='';const tot={now:0,donga:0,woosin:0,gg:0};
   for(let m=0;m<12;m++){
@@ -622,13 +623,15 @@ function syncQS(){try{
   const DN=DOW;$('qJoin').value=st.set.join||'';
   for(const [q,o] of [['qRest','rest'],['qJuhu','juhu']]){const e=$(q);if(!e.options.length)e.innerHTML=DN.map((d,i)=>`<option value="${i}">${d}</option>`).join('');e.value=$(o).value;}
   const fs=startShift(Y,M),fset=isFirstSet(st.m[mk()]);document.querySelectorAll('#qFirst button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===fs)));
-  $('qFirstM').textContent=`${Y}.${M+1} 첫 주`;
+  const fx=st.set.fix||'',ff=st.set.fixFrom||'',on=!!fx&&(!ff||Y*12+M>=(+ff.slice(0,4))*12+(+ff.slice(5,7))-1);$('qFix').value=fx;$('qFixFromL').hidden=!fx;$('qFixFrom').value=ff;$('qFirst').hidden=on;$('qFirstM').textContent=fx?(ff?`${ff.replace('-','.')}부터 ${fx==='am'?'오전':'오후'}만, 그 전은 번갈아`:'매일 같은 근무'):`번갈아면 ${Y}.${M+1} 첫 주 고르기`;const fr=document.querySelector('.firstrow');if(fr)fr.hidden=on;
   const pk=st.set.sgPick||[];document.querySelectorAll('.qsg input').forEach(e=>e.checked=pk.includes(e.dataset.k));
-  $('qn1').classList.toggle('ok',!!st.set.join);$('qn2').classList.toggle('ok',!!st.set.restOk);$('qn3').classList.toggle('ok',fset);$('qn4').classList.toggle('ok',pk.length>0);
+  $('qn1').classList.toggle('ok',!!st.set.join);$('qn2').classList.toggle('ok',!!st.set.restOk);$('qn3').classList.toggle('ok',fset||!!st.set.fix);$('qn4').classList.toggle('ok',pk.length>0);
   $('qPay').textContent=$('total').textContent;
   $('qSg').textContent=pk.length?fmt(window.sgPickSum||0)+'원':'4번 체크';
   $('qMeth').textContent=`(${sgGet().m==='woosin'?'우신 209':'동아 176'})`;
 }catch(e){}}
+$('qFixFrom').addEventListener('change',e=>{st.set.fixFrom=e.target.value||'';save();render();});
+$('qFix').addEventListener('change',e=>{st.set.fix=e.target.value;save();render();toast(e.target.value?`모든 근무일을 ${e.target.value==='am'?'오전':'오후'}으로 계산합니다`:'오전·오후를 주마다 번갈아 계산합니다');});
 $('qJoin').addEventListener('change',e=>{$('join').value=e.target.value;$('join').dispatchEvent(new Event('change'));});
 $('qRest').addEventListener('change',e=>{st.set.restOk=true;$('rest').value=e.target.value;$('rest').dispatchEvent(new Event('change'));syncQS();});
 $('qJuhu').addEventListener('change',e=>{st.set.restOk=true;$('juhu').value=e.target.value;$('juhu').dispatchEvent(new Event('change'));syncQS();});

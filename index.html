@@ -226,13 +226,16 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .qs .qadd input,.qs .qadd select{min-width:0;padding:6px 4px}
 .qs .qadd button{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:700}
 .qs .qhn{font-size:12.5px;color:var(--mute);margin:6px 0 0;line-height:1.45}
+.mt{position:relative;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.mt .mtc{font-size:.6em;color:var(--blue)}
+.mt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.18-2 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.18-3 판</span></p>
 </header>
 
 <section class="band" style="padding-top:0;padding-bottom:0" aria-label="처음 쓰는 분">
@@ -287,7 +290,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <div class="tools">
   <div class="mnav">
     <button type="button" id="prev" aria-label="이전 달">‹</button>
-    <b id="mtitle"></b>
+    <label class="mt" title="눌러서 연월 바로 고르기"><b id="mtitle"></b><span class="mtc" aria-hidden="true">▾</span><input id="mPick" type="month" min="2015-01" max="2035-12" aria-label="연월 바로 고르기"></label>
     <button type="button" id="next" aria-label="다음 달">›</button>
   </div>
     <div class="chips" role="group" aria-label="칠할 근무 종류" id="chips">
@@ -540,7 +543,7 @@ function readSet(){
 }
 
 function renderCal(){
-  $('mtitle').textContent=`${Y}년 ${M+1}월`;
+  $('mtitle').textContent=`${Y}년 ${M+1}월`;$('mPick').value=`${Y}-${pad(M+1)}`;
   const n=ndays(),first=new Date(Y,M,1).getDay(),auto=autoShift();
   $('dowrow').innerHTML=DOW.map((x,i)=>`<div class="dow${i===0?' sun':''}">${x}</div>`).join('');
   let h='';
@@ -769,6 +772,7 @@ $('carry').addEventListener('input',e=>{const v=parseFloat(e.target.value);mon()
 $('clear').addEventListener('click',()=>{const m=mon();m.d={};m.hol={};m.carry=0;render();toast('이 달을 처음 상태로 되돌렸습니다');});
 $('prev').addEventListener('click',()=>{M--;if(M<0){M=11;Y--;}syncWage();render();});
 $('next').addEventListener('click',()=>{M++;if(M>11){M=0;Y++;}syncWage();render();});
+$('mPick').addEventListener('change',e=>{const v=e.target.value;if(!v)return;Y=+v.slice(0,4);M=+v.slice(5,7)-1;syncWage();render();});
 
 // 백업·불러오기
 const enc=o=>'BUSCAL1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));

@@ -232,7 +232,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body>
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.18 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.18-2 판</span></p>
 </header>
 
 <section class="band" style="padding-top:0;padding-bottom:0" aria-label="처음 쓰는 분">
@@ -503,6 +503,7 @@ function calc(m,c,S0){
   if(m==='donga'||m==='gg')R=Math.round((B+Sb+MY)/176);
   if(ggR)R=S0.ggWage||R;
   if(m==='woosin')R=Math.round((B+J4+Sb+MY)/209);
+  if(S0.bpaid!==undefined&&R<H)R=H;
   const oa=seoul?c.am:Math.max(0,c.am-c.holA),op=seoul?c.pm:Math.max(0,c.pm-c.holP);
   const days=c.am+c.pm+c.la+c.yu,bd=c.full?22:Math.min(22,days);
   const L=[];
@@ -609,7 +610,7 @@ function renderYear(){
 // 소급분
 function sgGet(){const s=st.set,o=s.sg||{};return {m:o.m||'donga',int:!!o.int,from:'2021-05',to:s.sg2to||'2026-01'};}
 function sgS0(){const S0=readSet();let t=0;if(M%2===0)for(const k of [1,2]){let yy=Y,mm=M-k;if(mm<0){mm+=12;yy--;}if(yy*12+mm>=2021*12+4)t+=bonusOK(yy,mm)*Math.round(wageAt(yy,mm)*176);}S0.bpaid=Math.round(t/2);return S0;}
-function sgSum(m,a,b){if(st.set.join){const [jy,jm]=st.set.join.split('-').map(Number);a=Math.max(a,jy*12+jm-1);}a=Math.max(a,2020*12);const sy=Y,sm=M,td=new Date();let t=0,n=0,it=0;for(let k=a;k<=b&&k<2036*12;k++){Y=Math.floor(k/12);M=k%12;const c=counts(),S0=sgS0(),d=calc(m,c,S0).pay-calc('now',c,S0).pay-S0.bpaid;t+=d;n++;const pd=new Date(Y,M+1,13);if(d>0&&pd<td)it+=d*0.06*((td-pd)/864e5)/365;}Y=sy;M=sm;return {t,n,a,it};}
+function sgSum(m,a,b){if(st.set.join){const [jy,jm]=st.set.join.split('-').map(Number);a=Math.max(a,jy*12+jm-1);}a=Math.max(a,2020*12);const sy=Y,sm=M,td=new Date();let t=0,n=0,it=0;for(let k=a;k<=b&&k<2036*12;k++){Y=Math.floor(k/12);M=k%12;const c=counts(),S0=sgS0(),x=calc(m,c,S0),nw=calc('now',c,S0),d=x.R>nw.R?Math.max(0,x.pay-nw.pay-S0.bpaid):0;t+=d;n++;const pd=new Date(Y,M+1,13);if(d>0&&pd<td)it+=d*0.06*((td-pd)/864e5)/365;}Y=sy;M=sm;return {t,n,a,it};}
 function renderSgCases(m){const L=[['1차 소송 (처음 참여)',2021*12+4,2024*12+11,'2021.5~2024.12 · 그 전은 전 회사(신수) 기간이라 제외'],['1차 추가 소송 (공백구간)',2023*12+9,2024*12+11,'2023.10~2024.12 · 1차 원고에서 빠진 사람 · 구법리라 승소 불확실'],['2차 소송',2025*12,(()=>{const [y,m]=(st.set.sg2to||'2026-01').split('-').map(Number);return y*12+m-1;})(),`2025.1~${(st.set.sg2to||'2026-01').replace('-0','.').replace('-','.')} · 기간이 늘면 아래에서 끝 달 변경`]];
   const K=['c1','c1a','c2'],pk=st.set.sgPick||[];let sum=0,cnt=0,isum=0;
   $('sgCases').innerHTML=L.map(([nm,a,b,lb],i)=>{const r=sgSum(m,a,b),on=pk.includes(K[i]);if(on&&r.n){sum+=r.t;isum+=r.it;cnt++;}return `<tr><td><label class="pk"><input type="checkbox" class="sgPick" data-k="${K[i]}"${on?' checked':''}> ${nm}</label><small class="bs">${lb}${r.n&&r.a>a?` (입사 ${Math.floor(r.a/12)}.${r.a%12+1}부터)`:''}</small></td><td>${r.n?fmt(r.t):'-'}<small class="bs">${r.n?`${r.n}개월 · 이자 약 ${fmt(r.it)}`:'입사 전'}</small></td></tr>`;}).join('')
@@ -622,7 +623,7 @@ function renderSg(){
   const sy=Y,sm=M,today=new Date();let tot=0,n=0,it=0;const by={};
   for(let k=a;k<=b&&k<2036*12;k++){
     Y=Math.floor(k/12);M=k%12;const c=counts(),S0=sgS0(),now=calc('now',c,S0),x=calc(g.m,c,S0);
-    const d=x.pay-now.pay-S0.bpaid;tot+=d;n++;(by[Y]=by[Y]||{s:0,n:0}).s+=d;by[Y].n++;
+    const d=x.R>now.R?Math.max(0,x.pay-now.pay-S0.bpaid):0;tot+=d;n++;(by[Y]=by[Y]||{s:0,n:0}).s+=d;by[Y].n++;
     const pd=new Date(Y,M+1,13);if(d>0&&pd<today)it+=d*0.06*((today-pd)/864e5)/365;
   }
   Y=sy;M=sm;

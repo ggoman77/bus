@@ -68,7 +68,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 body:not([data-tab="pay"]) .t-pay{display:none!important}
 body:not([data-tab="sg"]) .t-sg{display:none!important}
 body:not([data-tab="help"]) .t-help{display:none!important}
-.rz2{padding:8px 0;border-bottom:1px solid var(--rule)}.rzh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin-bottom:6px}.rzh small{color:var(--mute);font-size:.85em}.rzg{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.rzc{display:grid!important;gap:4px;font-size:.85em;color:var(--mute)}.rzc input{width:100%!important;min-width:0;box-sizing:border-box;height:50px!important;min-height:50px!important;margin:0!important;padding:0 10px!important;border:1px solid var(--rule)!important;border-radius:12px!important;background:var(--bg)!important;color:var(--ink)!important;font:inherit!important;font-size:16px!important;text-align:left!important;-webkit-appearance:none;appearance:none}.rzc input:disabled{opacity:.55}.rzc input::-webkit-date-and-time-value{text-align:left}
+.rz2{padding:6px 0;border-bottom:1px solid var(--rule)}.rzh{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin-bottom:4px}.rzh small{color:var(--mute);font-size:.85em}.rzg{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.rzc{display:grid!important;gap:3px;font-size:.8em;color:var(--mute)}.rzc input{width:100%!important;min-width:0;box-sizing:border-box;height:40px!important;min-height:40px!important;margin:0!important;padding:0 9px!important;border:1px solid var(--rule)!important;border-radius:10px!important;background:var(--bg)!important;color:var(--ink)!important;font:inherit!important;font-size:15px!important;text-align:left!important;-webkit-appearance:none;appearance:none}.rzc input:disabled{opacity:.55}.rzc input::-webkit-date-and-time-value{text-align:left}
 #chips:not(.open) .chip.x{display:none}#chips .chip.more{font-weight:700;color:var(--blue)}
 #qsHead{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .qchev{flex:none;width:12px;height:12px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(225deg);margin:6px 6px 0}
@@ -193,7 +193,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .bkwarn b{color:var(--amber)}
 .bk textarea{width:100%;font:13px/1.4 ui-monospace,monospace;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);margin-top:8px;word-break:break-all}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
-.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.chk input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--blue)}.chk>span{flex:1;min-width:0}
 .foot{font-size:13px;color:var(--mute);line-height:1.6}
 .foot li{margin:3px 0}
 .day .mdot{position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
@@ -253,7 +253,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.20-14 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.20-17 판</span></p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button></nav>
 
@@ -298,7 +298,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
       <select id="night"><option value="23">2h · 3h</option><option value="12">1h · 2h (단협)</option></select></div>
     <div class="r"><label for="edu">교육수당 (원)<small>명세서 금액 그대로 · 이번 달만</small></label><input id="edu" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
     <div class="r"><label for="ann">연차수당 (원)<small>명세서 금액 그대로 · 이번 달만</small></label><input id="ann" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
-    <label class="chk"><input type="checkbox" id="nosafe">이번 달 무사고 (만근 시 21만 원)<small style="display:block;font-weight:400">이번 달만 바뀝니다. 사고 난 달만 체크를 끄세요.</small></label>
+    <label class="chk"><input type="checkbox" id="nosafe"><span>이번 달 무사고 (만근 시 21만 원)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px">이번 달만 바뀝니다. 사고 난 달만 체크를 끄세요.</small></span></label>
     <label class="chk"><input type="checkbox" id="myIn">명절수당도 통상임금에 포함</label>
     <label class="chk"><input type="checkbox" id="ggReal">경기 방식은 경기 실제 시급으로</label>
     <div class="r"><label for="ggWage">경기 실제 시급 (원)<small>서울운수 1호봉 17,452원 (2026년 3.2% 인상 반영, 인상 전 16,911원 · 상여 포함). 무사고 6만 원</small><small id="ggWarn" style="color:var(--amber);font-weight:700;display:none"></small></label><input id="ggWage" type="number" inputmode="numeric" min="0" step="1"></div>

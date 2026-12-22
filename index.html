@@ -263,7 +263,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-1 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-2 판</span></p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button></nav>
 
@@ -404,7 +404,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <div class="sgf">
     <label class="ck"><input id="sgInt" type="checkbox"> 지연이자 (연 6%, 오늘까지) 같이 보기</label>
   </div>
-  <div class="ybig"><div><p class="cap">1차 + 2차 소급분 합계 (세전)</p><div class="big" id="sgTotal">0<small>원</small></div></div><p class="note" id="sgNote"></p></div>
+  <div class="ybig"><div><p class="cap" id="sgCap">1차 + 2차 소급분 합계 (세전)</p><div class="big" id="sgTotal">0<small>원</small></div></div><p class="note" id="sgNote"></p></div>
   <details class="ymon"><summary>연도별 소급분</summary><div style="overflow-x:auto"><table class="ytab"><thead><tr><th>연도</th><th>소급분 <small>(개월 · 월평균)</small></th></tr></thead><tbody id="sgRows"></tbody></table></div></details>
   <p class="note">실제 소급 범위(기간, 포함 항목, 재직조건 상여 인정 여부, 소멸시효)는 판결과 회사 계산에 따라 달라집니다. 이자는 급여일(다음 달 13일)부터 오늘까지 연 6%로 어림한 값입니다. 법률 자문이 아닙니다.</p>
 </section>
@@ -443,7 +443,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>입사 연월·일</b>: 호봉, 시급, 상여 시작, 소급분이 모두 이것으로 정해집니다. 날짜는 첫 상여 일할 계산용이라 모르면 비워 둡니다.</li>
 <li><b>쉬는 요일</b>: 입사 때 휴무일과 주휴일. 바뀐 적이 있으면 "쉬는 요일이 바뀐 적 있으면 추가"에 바뀐 달과 새 요일을 넣습니다. 여러 번 추가할 수 있습니다.</li>
 <li><b>근무 형태</b>: 보통은 오전·오후 번갈아. 오전만·오후만이면 그것과 시작 달을 고릅니다.</li>
-<li><b>통상임금 소송</b>: 참여한 소송(1차 처음 참여 / 1차 추가 공백 구간 / 2차)에 체크합니다.</li>
+<li><b>통상임금 소송</b>: 참여한 소송(1차 처음 참여 / 1차 추가 공백 구간 / 2차 / 1차 전체 기간)에 체크합니다. 소급분 탭 위쪽 큰 합계와 "연도별 소급분"도 체크한 소송 기준으로 계산되고, 하나도 체크하지 않으면 1차(처음 참여) + 2차 기준으로 보여 줍니다.</li>
 </ol>
 <p>카드 제목을 누르면 접히고, 접으면 이번 달 예상 급여와 소급분 합계만 남습니다.</p>
 
@@ -837,22 +837,26 @@ function renderSgCases(m){const L=[['1차 소송 (처음 참여)',2021*12+4,2024
    +(window.sgPickSum=sum,'')+`<tr class="tot"><td${cnt?' style="border-bottom:0;padding-bottom:0"':''}>내가 참여한 소송 합계<small class="bs">${cnt?'체크한 소송만 더함':'참여한 소송에 체크하세요'}</small></td><td${cnt?' style="border-bottom:0;padding-bottom:0"':''}>${fmt(sum)}</td></tr>`+(cnt?`<tr class="tot"><td colspan="2" style="text-align:right;padding-top:0"><small class="bs nw">이자 약 ${fmt(isum)}</small><small class="bs nw">이자 포함 ${fmt(sum+isum)}</small></td></tr>`:'');}
 function renderSg(){
   const g=sgGet();$('sg2To').value=st.set.sg2to||'2026-01';$('sgM').value=g.m;$('sgInt').checked=!!g.int;
-  let [fy,fm]=g.from.split('-').map(Number),[ty,tm]=g.to.split('-').map(Number);let a=fy*12+fm-1;const b=ty*12+tm-1;
-  if(st.set.join){const [jy,jm]=st.set.join.split('-').map(Number);a=Math.max(a,jy*12+jm-1);}
-  a=Math.max(a,2020*12);
-  const sy=Y,sm=M,today=new Date();let tot=0,n=0,it=0;const by={};
-  for(let k=a;k<=b&&k<2036*12;k++){
-    Y=Math.floor(k/12);M=k%12;const c=counts(),S0=sgS0(),now=calc('now',c,S0),x=calc(g.m,c,S0);
-    const d=x.R>now.R?Math.max(0,x.pay-now.pay-S0.bpaid):0;tot+=d;n++;(by[Y]=by[Y]||{s:0,n:0}).s+=d;by[Y].n++;
-    const pd=new Date(Y,M+1,13);if(d>0&&pd<today)it+=d*0.06*((today-pd)/864e5)/365;
-  }
+  const [ty,tm]=(st.set.sg2to||'2026-01').split('-').map(Number),b2=ty*12+tm-1;
+  const DEF={c1:['1차(처음 참여)',2021*12+4,2024*12+11,false],c1a:['1차 추가(공백구간)',2023*12+9,2024*12+11,false],c2:['2차',2025*12,b2,false],c0:['1차 전체 기간',2020*12,2024*12+11,true]};
+  let pk=(st.set.sgPick||[]).filter(k=>DEF[k]);const picked=pk.length>0;if(!picked)pk=['c1','c2'];
+  pk=['c0','c1','c1a','c2'].filter(k=>pk.includes(k));
+  const jk=st.set.join?(([y,m])=>y*12+m-1)(st.set.join.split('-').map(Number)):-1;
+  const sy=Y,sm=M,today=new Date();let tot=0,n=0,it=0;const by={},parts=[];
+  for(const key of pk){const [nm,a0,b,all]=DEF[key];const a=Math.max(a0,jk,2020*12);if(a>b)continue;parts.push(`${nm} ${Math.floor(a/12)}.${a%12+1}~${Math.floor(b/12)}.${b%12+1}`);
+    for(let k=a;k<=b&&k<2036*12;k++){
+      Y=Math.floor(k/12);M=k%12;const c=counts(),S0=sgS0(all),now=calc('now',c,S0),x=calc(g.m,c,S0);
+      const d=x.R>now.R?Math.max(0,x.pay-now.pay-S0.bpaid):0;tot+=d;n++;(by[Y]=by[Y]||{s:0,n:0}).s+=d;by[Y].n++;
+      const pd=new Date(Y,M+1,13);if(d>0&&pd<today)it+=d*0.06*((today-pd)/864e5)/365;
+    }}
   Y=sy;M=sm;
   renderSgCases(g.m);
+  $('sgCap').textContent=picked?'체크한 소송 소급분 합계 (세전)':'1차 + 2차 소급분 합계 (세전) · 체크 안 함';
   $('sgTotal').innerHTML=`${fmt(tot)}<small>원</small>`;
   const nm=g.m==='donga'?'동아운수 176시간':'삼성·우신 209시간';
-  $('sgNote').innerHTML=n?`${nm} · 1차(처음 참여) ${Math.floor(a/12)}.${a%12+1}~2024.12 + 2차 2025.1~${ty}.${tm} · ${n}개월 · 월평균 ${fmt(tot/n)}원<br><small>1차 처음 참여자 기준입니다. 1차 추가(공백구간)인 분은 위 표에서 체크한 합계를 보세요.</small>`+(g.int?`<br>지연이자 약 <b>${fmt(it)}원</b> → 이자 포함 약 <b>${fmt(tot+it)}원</b>`:''):'입사 연월이 2차 끝 달보다 늦습니다.';
+  $('sgNote').innerHTML=n?`${nm} · ${parts.join(' + ')} · ${n}개월 · 월평균 ${fmt(tot/n)}원<br><small>${picked?'위 표에서 체크한 소송 기준입니다.':'위 표에서 참여한 소송을 체크하면 그 기준으로 바뀝니다. 지금은 1차(처음 참여) + 2차 기준입니다.'}</small>`+(g.int?`<br>지연이자 약 <b>${fmt(it)}원</b> → 이자 포함 약 <b>${fmt(tot+it)}원</b>`:''):'입사 연월이 소송 기간보다 늦습니다.';
   syncQS();
-  $('sgRows').innerHTML=Object.keys(by).map(y=>`<tr><td>${y}년</td><td>${fmt(by[y].s)}<small class="bs">${by[y].n}개월 · 월평균 ${fmt(by[y].s/by[y].n)}</small></td></tr>`).join('')+(n?`<tr class="tot"><td>합계</td><td>${fmt(tot)}</td></tr>`:'');
+  const ys=Object.keys(by).sort();$('sgRows').innerHTML=ys.map(y=>`<tr><td>${y}년</td><td>${fmt(by[y].s)}<small class="bs">${by[y].n}개월 · 월평균 ${fmt(by[y].s/by[y].n)}</small></td></tr>`).join('')+(n?`<tr class="tot"><td>합계</td><td>${fmt(tot)}</td></tr>`:'');
 }
 $('sgCases').addEventListener('change',e=>{const t=e.target;if(!t.classList.contains('sgPick'))return;let pk=(st.set.sgPick||[]).filter(k=>k!==t.dataset.k);if(t.checked){pk.push(t.dataset.k);if(t.dataset.k==='c1')pk=pk.filter(k=>k!=='c1a');if(t.dataset.k==='c1a')pk=pk.filter(k=>k!=='c1');if(t.dataset.k==='c0')pk=pk.filter(k=>k!=='c1'&&k!=='c1a');else if(t.dataset.k!=='c2')pk=pk.filter(k=>k!=='c0');}st.set.sgPick=pk;save();renderSg();});
 $('sg2To').addEventListener('change',e=>{if(e.target.value){st.set.sg2to=e.target.value;save();renderSg();}});

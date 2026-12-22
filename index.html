@@ -263,7 +263,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.22-14 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-1 판</span></p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button></nav>
 
@@ -516,6 +516,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <h3>그 밖에</h3>
 <ul>
 <li><b>결근·무급과 상여</b>: 그 달 기본급이 줄어든 만큼 상여도 줄어듭니다(유급 일수 ÷ 22). 연차·유급·강집은 깎이지 않습니다.</li>
+<li><b>방식별 계산식</b>: 두 번째 탭 막대 아래에서 지금·동아·우신·경기 방식을 펼치면 항목별 계산식이 나옵니다. 지금 방식은 상여를 월평균으로 더한 금액이라 막대와 같습니다.</li>
 <li><b>경기 방식</b>: 비교용. 경기 실제 시급(서울운수 1호봉 17,452원)이 기본으로 켜져 있습니다.</li>
 <li><b>명세서와 다를 때</b>: 이름과 사번을 가린 명세서 사진을 만든 사람에게 보내 주세요.</li>
 <li>자세한 계산 규칙은 이 화면 맨 아래 "계산 규칙과 한계"에 있습니다.</li>
@@ -789,7 +790,7 @@ function renderOut(){
   const mx=Math.max(...Object.values(r).map(x=>x.month));
   $('bars').innerHTML=['now','donga','woosin','gg'].map(k=>`<div class="cb"><span>${NAME[k]}<small>시급 ${fmt(r[k].R)}원</small></span><span class="tr"><i style="width:${(r[k].month/mx*100).toFixed(1)}%;background:${COL[k]}"></i></span><span class="v">${fmt(r[k].month)}원</span></div>`).join('');
   const openD=[...document.querySelectorAll('#mdetail details')].map(d=>d.open);
-  $('mdetail').innerHTML=['donga','woosin','gg'].map(k=>`<details class="md"><summary><span>${k==='gg'?'경기 공공버스 방식 (서울운수)':NAME[k]+' 방식'} <span class="ym">${Y}.${pad(M+1)}</span></span></summary><table><tbody>${r[k].L.map(l=>`<tr><td>${l[0]}<small>${l[2]}</small></td><td class="n">${fmt(l[1])}원</td></tr>`).join('')}<tr class="tot"><td>합계 (상여 따로 없음)</td><td class="n">${fmt(r[k].pay)}원</td></tr></tbody></table></details>`).join('')+`<p class="note">지금 방식 막대 = 급여 ${fmt(r.now.pay)}원 + 상여 월평균 ${fmt(r.now.S)}원.${S0.ggReal?'':' 경기 방식은 서울 시급으로 계산 중 (설정에서 경기 실제 시급 선택 가능).'}</p>`;
+  $('mdetail').innerHTML=`<details class="md"><summary><span>지금 방식 <span class="ym">${Y}.${pad(M+1)}</span></span></summary><table><tbody>${r.now.L.map(l=>`<tr><td>${l[0]}<small>${l[2]}</small></td><td class="n">${fmt(l[1])}원</td></tr>`).join('')}<tr><td>상여 (월평균)<small>두 달마다 나오는 상여(월기본급의 50%)를 한 달로 나눔</small></td><td class="n">${fmt(r.now.S)}원</td></tr><tr class="tot"><td>합계 (상여 월평균 포함)</td><td class="n">${fmt(r.now.month)}원</td></tr></tbody></table><p class="note">오른 시급(${fmt(r.now.R)}원) 기준이라 인상이 늦게 반영된 달은 급여 탭(명세서 시급)과 다를 수 있습니다.</p></details>`+['donga','woosin','gg'].map(k=>`<details class="md"><summary><span>${k==='gg'?'경기 공공버스 방식 (서울운수)':NAME[k]+' 방식'} <span class="ym">${Y}.${pad(M+1)}</span></span></summary><table><tbody>${r[k].L.map(l=>`<tr><td>${l[0]}<small>${l[2]}</small></td><td class="n">${fmt(l[1])}원</td></tr>`).join('')}<tr class="tot"><td>합계 (상여 따로 없음)</td><td class="n">${fmt(r[k].pay)}원</td></tr></tbody></table></details>`).join('')+`<p class="note">지금 방식 막대 = 급여 ${fmt(r.now.pay)}원 + 상여 월평균 ${fmt(r.now.S)}원.${S0.ggReal?'':' 경기 방식은 서울 시급으로 계산 중 (설정에서 경기 실제 시급 선택 가능).'}</p>`;
   document.querySelectorAll('#mdetail details').forEach((d,i)=>{if(openD[i])d.open=true;});
   if(st.set.join){const [jy,jm]=st.set.join.split('-').map(Number);if(Y*12+M<jy*12+jm-1){const msg=`입사(${jy}.${jm}) 전 달이라 급여가 없습니다.`;
     const ta=+monR().trnAmt||0;if(ta){$('total').innerHTML=`${fmt(ta)}<small>원</small>`;$('totNote').textContent=`입사(${jy}.${jm}) 전 견습 기간이라 견습수당만 들어갑니다.`;$('lines').innerHTML=`<tr><td>견습수당<small>입력한 금액</small></td><td class="n">${fmt(ta)}원</td></tr><tr class="tot"><td>합계 (세전)</td><td class="n">${fmt(ta)}원</td></tr>`;}else{$('total').innerHTML='입사 전';$('totNote').textContent=msg;$('lines').innerHTML='';}$('bonus').hidden=true;$('bars').innerHTML=`<p class="note">${msg}</p>`;$('mdetail').innerHTML='';}}

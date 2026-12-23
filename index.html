@@ -282,9 +282,10 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-16 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.24-2 판</span></p>
+  <p class="sub" style="font-size:13.5px;margin-top:4px">개인이 만든 <b>참고용</b> 계산기입니다. 실제 지급액은 회사 급여명세서가 기준이고, 서울매일버스(신흥기업운수) 단협 기준이라 회사마다 조금 다를 수 있습니다.</p>
 </header>
-<nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
+<nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
 
 <section class="band t-pay" style="padding-top:0;padding-bottom:0" aria-label="처음 쓰는 분">
 <div class="qs" id="qs">
@@ -300,7 +301,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <div class="qr"><span class="qn" id="qn4">4</span><label>통상임금 소송<small>참여한 것에 체크</small></label><span></span>
     <div class="qsg"><label><input type="checkbox" data-k="c1"> 1차 (처음 참여)</label><label><input type="checkbox" data-k="c1a"> 1차 추가 (공백구간)</label><label><input type="checkbox" data-k="c2"> 2차</label><label><input type="checkbox" data-k="c0"> 1차 전체 (2020~)</label></div></div>
   <div class="qres"><div><p>이번 달 예상 급여 (세전)</p><b id="qPay">-</b></div><div><p>내 소급분 합계 <span id="qMeth"></span></p><b id="qSg">-</b></div></div>
-  <p class="qfoot">더 정확하게 하려면: 연차·결근·추가근무·심야가 있던 날만 아래 달력에서 고치세요. 판결 방식(동아 176 / 우신 209)과 소송별 금액은 맨 위 <a href="#sgCases" id="qGoSg">통상임금 소급분·비교 탭</a>에 있습니다.</p>
+  <p class="qfoot">더 정확하게 하려면: 연차·결근·추가근무·심야가 있던 날만 아래 달력에서 고치세요. 판결 방식(동아 176 / 우신 209)과 소송별 금액은 맨 위 <a href="#sgCases" id="qGoSg">통상임금 비교·소급분 탭</a>에 있습니다.</p>
 </div>
 </section>
 
@@ -328,10 +329,10 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <div class="r"><label for="edu">교육수당 (원)<small>명세서 금액 그대로 · 이번 달만</small></label><input id="edu" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
     <div class="r"><label for="trn">견습수당 (원)<small>견습을 찍은 달에만 보임 · 명세서 금액 그대로</small></label><input id="trn" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
     <div class="r"><label for="bgw">유급 병가 시급 (원)<small>병가를 찍은 달에만 보임 · 비우면 전달 시급 · 명세서 병가 시급과 다르면 고치세요</small></label><input id="bgw" type="number" inputmode="numeric" min="0" step="1"></div>
-    <div class="r"><label for="etc">기타 수당 (원)<small>반 쉬프트 등 버튼에 없는 수당 · 명세서 금액 그대로 · 이번 달만</small></label><input id="etc" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
+    <div class="r"><label for="etc">기타 수당 (원)<small><b style="color:var(--amber)">다른 회사 내용 · 참고용</b> · 반 쉬프트 등 버튼에 없는 수당 · 명세서 금액 그대로 · 이번 달만</small></label><input id="etc" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
     <div class="r"><label for="ann">연차수당 (원)<small>명세서 금액 그대로 · 이번 달만</small></label><input id="ann" type="number" inputmode="numeric" min="0" step="1" placeholder="금액"></div>
     <label class="chk"><input type="checkbox" id="nosafe"><span>이번 달 무사고 (만근 시 21만 원)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px">이번 달만 바뀝니다. 사고 난 달만 체크를 끄세요.</small></span></label>
-    <label class="chk"><input type="checkbox" id="bm"><span>상여 매월 지급 (기본급의 50%)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px">상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사만 켜세요. 1년 금액은 같습니다.</small></span></label>
+    <label class="chk"><input type="checkbox" id="bm"><span>상여 매월 지급 (기본급의 50%)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px"><b style="color:var(--amber)">다른 회사 내용 · 참고용</b>. 상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사만 켜세요. 1년 금액은 같습니다.</small></span></label>
     <label class="chk"><input type="checkbox" id="myIn">명절수당도 통상임금에 포함</label>
   </details>
   <div class="row2 firstrow"><span style="font-size:15px;font-weight:700">이 달 첫 근무 주</span>
@@ -425,6 +426,19 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <details class="ymon" id="yrsBox"><summary>연도별 연봉</summary><p class="note" style="margin:0 0 4px">입사한 해부터 올해까지 해마다 위 "연봉 예상"과 같은 방식(근무한 해 기준, 인상 소급분 포함)으로 더합니다. 줄을 누르면 그 해로 넘어갑니다.</p><div style="overflow-x:auto"><table class="ytab"><thead><tr><th>연도</th><th>연봉 <small>(급여 · 상여 · 인상 소급분)</small></th></tr></thead><tbody id="yrsRows"></tbody></table></div></details>
 </section>
 
+<section class="band t-sg" aria-label="방식별 비교" style="padding-top:0">
+  <h2 style="font-size:22px">통상임금 방식별 비교</h2>
+  <p class="note" style="margin-bottom:8px">지금 방식과 판결 방식(동아 176 · 우신 209 · 경기)을 같은 달력으로 비교합니다. 비교할 달은 급여 탭 달력에서 고르세요.</p>
+  <h2 style="font-size:19px">1년으로 보면 <span class="ym" id="cmpY"></span></h2>
+  <div class="bars" id="yBars"></div>
+  <p class="note">지금 방식 = 급여 + 실제 상여. 다른 방식은 상여가 시급에 녹아 있습니다. 경기 방식 명절수당은 없음.</p>
+  <h2 style="font-size:19px;margin-top:22px">한 달로 보면 <span class="ym" id="cmpYM"></span></h2>
+  <p class="note">같은 달력으로 계산한 월 금액입니다. 상여를 매달 녹인 기준이라 지금 방식에도 상여 월평균을 더했습니다. 명절수당은 지금 방식에만 있는 달에 넣었습니다.</p>
+  <p class="note" id="ggWarn2" style="color:var(--teal);font-weight:600;display:none"></p>
+  <div class="bars" id="bars"></div>
+  <div id="mdetail"></div>
+</section>
+
 <section class="band t-sg" aria-label="소급분" style="padding-top:0">
   <h2 style="font-size:22px">판결 나면 받을 소급분 (추정)</h2>
   <p class="note" style="margin-bottom:6px">고른 기간의 달마다 <b>판결 방식 급여 − 지금 받은 급여</b>를 더합니다. 기간은 모두 <b>일한 달</b> 기준입니다. 급여는 다음 달 13일에 나오니, 소송 문서에 "2025.2 지급분부터"라고 적혀 있으면 여기서는 <b>2025년 1월</b>부터 고르세요(1차 2020.2~2025.1 지급분 = 2020.1~2024.12 근무분). 상여는 <b>실제로 받은 달</b>(1·3·5·7·9·11월)에 넣어 그달 통상시급을 계산합니다(입사 6개월이 지난 달분부터라 첫 상여는 보통 7~8개월째). 달력에 입력하지 않은 달은 기본 근무표(만근, 오전·오후 번갈아)로 계산하고, 입사 전 달은 뺍니다.</p>
@@ -443,23 +457,11 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <p class="note">실제 소급 범위(기간, 포함 항목, 재직조건 상여 인정 여부, 소멸시효)는 판결과 회사 계산에 따라 달라집니다. 이자는 급여일(다음 달 13일)부터 오늘까지 연 6%로 어림한 값입니다. 법률 자문이 아닙니다.</p>
 </section>
 
-<section class="band t-sg" aria-label="방식별 비교" style="padding-top:0">
-  <h2 style="font-size:22px">통상임금 방식별 비교</h2>
-  <p class="note" style="margin-bottom:8px">지금 방식과 판결 방식(동아 176 · 우신 209 · 경기)을 같은 달력으로 비교합니다. 비교할 달은 급여 탭 달력에서 고르세요.</p>
-  <h2 style="font-size:19px">한 달로 보면 <span class="ym" id="cmpYM"></span></h2>
-  <p class="note">같은 달력으로 계산한 월 금액입니다. 상여를 매달 녹인 기준이라 지금 방식에도 상여 월평균을 더했습니다. 명절수당은 지금 방식에만 있는 달에 넣었습니다.</p>
-  <p class="note" id="ggWarn2" style="color:var(--teal);font-weight:600;display:none"></p>
-  <div class="bars" id="bars"></div>
-  <div id="mdetail"></div>
-  <h2 style="font-size:19px">1년으로 보면 <span class="ym" id="cmpY"></span></h2>
-  <div class="bars" id="yBars"></div>
-  <p class="note">지금 방식 = 급여 + 실제 상여. 다른 방식은 상여가 시급에 녹아 있습니다. 경기 방식 명절수당은 없음.</p>
-</section>
-
 
 <section class="band t-help" aria-label="설명서" style="padding-top:8px">
 <div class="help">
 <h2>설명서</h2>
+<p class="note"><b>참고용 계산기입니다.</b> 개인이 만든 것이라 실제 지급액은 회사 급여명세서가 기준이고, 서울매일버스(신흥기업운수) 단협 기준이라 회사마다 조금 다를 수 있습니다. 쉬프트·기타 수당·상여 매월 지급은 다른 회사 내용을 참고로 넣은 것입니다.</p>
 <p class="note">계산기는 주소만 열면 바로 쓸 수 있고, 가입이나 앱 설치가 필요 없습니다. 입력한 내용은 내 휴대폰 브라우저에만 저장되고 다른 사람에게 보이지 않습니다.</p>
 
 <h3>시작하기</h3>
@@ -468,7 +470,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>크롬이나 삼성 인터넷에서 여세요.</b> 카톡 안에서 열면 입력한 내용이 지워질 수 있습니다. 오른쪽 아래 ⋮ → "다른 브라우저로 열기".</li>
 <li>크롬 ⋮ → "홈 화면에 추가"를 하면 앱처럼 바로 열립니다.</li>
 <li>제목 아래 "○○○○.○○.○○-○ 판"이 버전입니다. 최신 판과 다르면 주소 끝에 <b>?v=숫자</b>를 붙여 다시 여세요(예: ggoman77.github.io/bus/?v=1220).</li>
-<li>위쪽 탭: <b class="c-pay">급여</b>(처음 설정·달력·이번 달 급여·1년 합계), <b class="c-sg">통상임금 소급분·비교</b>(판결 소급분·방식별 비교), <b class="c-help">설명서</b>(이 화면). 입력은 한 번만 하면 모든 탭이 같이 씁니다.</li>
+<li>위쪽 탭: <b class="c-pay">급여</b>(처음 설정·달력·이번 달 급여·1년 합계), <b class="c-sg">통상임금 비교·소급분</b>(방식별 연봉 비교가 먼저, 그 아래 판결 소급분), <b class="c-help">설명서</b>(이 화면). 입력은 한 번만 하면 모든 탭이 같이 씁니다.</li>
 </ul>
 
 <h3>처음 설정</h3>
@@ -477,7 +479,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>입사 연월·일</b>: 호봉, 시급, 상여 시작, 소급분이 모두 이것으로 정해집니다. 날짜는 첫 상여 일할 계산용이라 모르면 비워 둡니다.</li>
 <li><b>쉬는 요일</b>: 입사 때 휴무일과 주휴일. 바뀐 적이 있으면 "쉬는 요일이 바뀐 적 있으면 추가"에 바뀐 달과 새 요일을 넣습니다. 여러 번 추가할 수 있습니다.</li>
 <li><b>근무 형태</b>: 보통은 오전·오후 번갈아. 오전만·오후만이면 그것과 시작 달을 고릅니다.</li>
-<li><b>통상임금 소송</b>: 참여한 소송(1차 처음 참여 / 1차 추가 공백 구간 / 2차 / 1차 전체 기간)에 체크합니다. 소급분 탭 위쪽 큰 합계와 "연도별 소급분"도 체크한 소송 기준으로 계산되고, 하나도 체크하지 않으면 1차(처음 참여) + 2차 기준으로 보여 줍니다.</li>
+<li><b>통상임금 소송</b>: 참여한 소송(1차 처음 참여 / 1차 추가 공백 구간 / 2차 / 1차 전체 기간)에 체크합니다. 비교·소급분 탭 아래쪽 소급분 칸의 큰 합계와 "연도별 소급분"도 체크한 소송 기준으로 계산되고, 하나도 체크하지 않으면 1차(처음 참여) + 2차 기준으로 보여 줍니다.</li>
 </ol>
 <p>카드 제목을 누르면 접히고, 접으면 이번 달 예상 급여와 소급분 합계만 남습니다.</p>
 
@@ -492,7 +494,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <tr><td>유급 <small>더보기</small></td><td>청원(경조사) 등 유급 처리한 날</td><td>연차와 같음</td></tr>
 <tr><td>무급 <small>더보기</small></td><td>산재·휴직·결근 등 급여가 안 나오는 날 (결근도 여기로)</td><td>기본급 일할, 그 주 주휴·무사고 빠짐, 상여도 줄어듦. 결근과 계산이 같아 하나로 합침. "이 달 근무일 모두 무급"으로 한 달을 한 번에</td></tr>
 <tr><td>유급병가 <small>더보기</small></td><td>회사가 병가 급여를 주는 특별한 경우만 (보통 병가는 "무급")</td><td>기본급 8h를 병가 시급(기본 전달 시급)으로, 병가만 있는 주는 주휴 없음, 무사고 없음, 상여 월기본급에서 빠짐 (2023년 2월 명세서로 맞춤)</td></tr>
-<tr><td>쉬프트 <small>더보기</small></td><td>쉬는 날(회색 칸)에 한 쉬프트 근무</td><td>명세서 식대로 10h × 1.5 = 15h. 반 쉬프트 등 버튼에 없는 것은 설정의 "기타 수당"에 금액을 넣음</td></tr>
+<tr><td>쉬프트 <small>더보기</small></td><td>쉬는 날(회색 칸)에 한 쉬프트 근무 <b>(다른 회사 내용 · 참고용)</b></td><td>명세서 식대로 10h × 1.5 = 15h. 반 쉬프트 등 버튼에 없는 것은 설정의 "기타 수당"에 금액을 넣음</td></tr>
 <tr><td>견습 <small>더보기</small></td><td>입사 전 견습 탄 날</td><td>입사일 전 날짜에만 찍힘. 찍은 달은 설정에 견습수당 칸이 나오니 명세서 금액을 넣음</td></tr>
 <tr><td>파업 <small>더보기</small></td><td>파업으로 운행 안 한 날</td><td>그날 기본급·상여만 줄어듦, 주휴는 그대로</td></tr>
 <tr><td>반일 <small>더보기</small></td><td>부분파업·조퇴</td><td>그날 오전·오후 근무로 세서 연장·야간은 그대로 나오고, 기본급에서 4h만 빠짐. 22일 넘는 기본급초과에는 하루로 들어감. 만근·주휴·무사고 그대로, 상여도 4h 빠진 월기본급으로 계산 (2024년 3월 급여·4월 상여 명세서로 확인)</td></tr>
@@ -504,13 +506,13 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>오전·오후 이어짐</b>: 입사 달 첫 주만 맞추면 쭉 이어집니다. 조가 바뀐 달은 달력 위 첫 주 오전·오후를 다시 맞춥니다.</li>
 <li><b>무사고 수당</b>: 달마다 따로. 사고 난 달만 설정의 "이번 달 무사고" 체크를 끕니다.</li>
 <li><b>연차수당·교육수당·견습수당</b>: 그 달 설정에 명세서 금액(원)을 그대로 넣습니다. 견습은 날짜로 칠하지 않고 금액만 넣으며, 견습수당 칸은 달력에 견습을 찍은 달에만 보입니다. 견습은 더보기의 "견습" 버튼으로 입사일 전 흐린 날짜에 찍습니다.</li>
-<li><b>기타 수당</b>: 반 쉬프트처럼 버튼에 없는 수당은 그 달 설정의 "기타 수당" 칸에 명세서 금액(원)을 넣으면 그 달 급여에 더해집니다.</li>
-<li><b>상여 매월 지급</b>: 상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사는 설정에서 "상여 매월 지급"을 켭니다. 그 달 월기본급의 50%가 급여 합계에 "상여금"으로 들어가고, 무급 있는 달 감액과 입사 6개월 규칙은 같습니다. 1년 금액은 두 달마다 받는 것과 같습니다.</li>
+<li><b>기타 수당</b> (다른 회사 내용 · 참고용): 반 쉬프트처럼 버튼에 없는 수당은 그 달 설정의 "기타 수당" 칸에 명세서 금액(원)을 넣으면 그 달 급여에 더해집니다.</li>
+<li><b>상여 매월 지급</b> (다른 회사 내용 · 참고용): 상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사는 설정에서 "상여 매월 지급"을 켭니다. 그 달 월기본급의 50%가 급여 합계에 "상여금"으로 들어가고, 무급 있는 달 감액과 입사 6개월 규칙은 같습니다. 1년 금액은 두 달마다 받는 것과 같습니다.</li>
 <li><b>입사 전 날짜</b>: 입사 연월과 입사일을 넣으면 그 전 날짜는 흐리게 "입사 전"으로만 보이고 누를 수 없으며 계산에서 빠집니다. 입사 달은 입사일부터 일한 날만 기본급에 들어가고, 만근이 아니라 무사고 포상금은 없습니다.</li>
 <li><b>명세서와 대조</b>: 급여 탭 "명세서와 대조"를 펼칩니다. ① <b>직접 입력</b>: 보고 있는 달 명세서의 급여총액만 넣어도 차이와 짐작되는 원인(시급×0.5h = 오전·오후 바뀐 날 등)이 나오고, 근무내역 일수까지 넣으면 어느 줄이 다른지와 달력 고칠 곳을 짚어 줍니다. ② <b>PDF 읽기</b>: 회사 급여 명세서 PDF(PAY_…)를 고르면 그 달로 넘어가 일수·항목별 금액을 계산기와 나란히 보여 주고, 상여 명세서 PDF(BNS_…)는 상여총액을 바로 맞춰 봅니다. 파일은 폰 안에서만 읽고 보내지 않으며, 처음 한 번은 읽기 도구를 인터넷에서 받습니다. 사진·캡처는 안 됩니다.</li>
 <li><b>명세서와 맞춰 봤음</b>: 고칠 게 없어 달력에 아무것도 안 칠했는데 명세서와 맞은 달은, 달력 아래 "이 달은 명세서와 맞춰 봤음"을 체크하면 그 달에도 ●이 붙습니다. 계산은 바뀌지 않습니다.</li>
 <li><b>연도별 인상률 칸</b>: 아직 오지 않은 해(올해 다음 해부터)의 인상률·실제 반영 달 칸은 숨겨 두었다가 그 해가 되면 나타납니다.</li>
-<li><b>보는 달 고정 줄</b>: 맨 위 탭 바로 아래에 지금 보는 연·월이 늘 붙어 있습니다(급여·소급분 탭). « » 는 한 해씩, ‹ › 는 한 달씩 옮기고, 가운데 "○년 ○월"을 누르면 작은 달 고르기 칸(연도 ‹ › + 1~12월)이 열립니다. 입력한 달에는 ●이 붙습니다.</li>
+<li><b>보는 달 고정 줄</b>: 맨 위 탭 바로 아래에 지금 보는 연·월이 늘 붙어 있습니다(급여·비교·소급분 탭). « » 는 한 해씩, ‹ › 는 한 달씩 옮기고, 가운데 "○년 ○월"을 누르면 작은 달 고르기 칸(연도 ‹ › + 1~12월)이 열립니다. 입력한 달에는 ●이 붙습니다.</li>
 <li><b>되돌리기</b>: 달력 아래 "↶ 되돌리기"를 누르면 방금 바꾼 것(날짜 칠하기, 설정, 금액 입력, 백업 불러오기 등)이 최근 것부터 하나씩 취소됩니다. 최근 60번까지 기억하며, 화면을 새로 열면 기록은 비워집니다.</li>
 <li><b>달 이동</b>: ‹ › 로 한 달씩, 달력 제목(○년 ○월)을 누르면 연도와 월을 고르는 칸이 열려 바로 갑니다(휴대폰·컴퓨터 모두). 달력에 직접 입력한 달은 제목과 월 버튼에 <span style="color:var(--blue)">●</span>이, 그런 달이 있는 해는 연도 목록에 ●이 붙습니다. 공휴일은 2020~2035년이 들어 있습니다.</li>
 </ul>
@@ -577,7 +579,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <li>상여는 단협 22조대로 9·11·1·3·5·7월 말에 직전 2개월 월기본급 합의 절반을 따로 줍니다. 급여는 다음 달 13일 지급. 급여 합계에는 넣지 않고, 그 달에만 예상 금액을 따로 보여 줍니다.</li>
     <li>시급: 2025년 4월~2026년 1월은 2025 단협 임금표, 2026년 2월부터 3.2% 인상(2025년 × 1.032, 3호봉 13,305원은 명세서로 확인), 2027년부터는 설정의 연도별 인상률을 2월분부터 차례로 곱함(비우면 동결), 2025년 3월 이전은 해마다 인상률(2024년 4.48%, 2023년 3.5%, 2022년 5%, 2020·2021년 동결)을 거꾸로 나눠 계산했고, 2월부터 적용합니다(2025년만 4월). 인상률과 적용 시기는 동료가 해마다 임단협 표로 확인했습니다. 원 단위 반올림은 실제 표와 몇 원 다를 수 있습니다. 명절수당 65만 원(설 30만·추석 35만)은 2024년 3월 합의라 2024년 추석부터 넣었고, 그 전 명절수당은 금액을 몰라 넣지 않았습니다. 휴무일에 절날 일하면 절수당 12.5h로 계산. 2027년 공휴일은 우주항공청 월력요항 기준(임시공휴일·선거일 미포함). 2028~2035년은 음력 날짜와 대체공휴일 규정으로 미리 계산했고, 선거일(2028.4.12·2032.4.14 총선, 2030.3.27·2035.3.28 대선, 2030.6.12·2034.5.31 지방선거)은 법정 예정일입니다. 2020~2024년은 실제 공휴일(선거일·임시공휴일 포함). 2020년 이전과 2036년 이후는 공휴일이 없어 경고가 뜹니다. 임시공휴일은 들어 있지 않습니다. 새 임시공휴일은 더보기의 "절" 버튼으로 켜고, 대체공휴일 처리가 회사와 다르면 같은 버튼으로 끄세요.</li>
     <li>경기 방식 (서울운수 명세서 기준): 절마다 유급 8h, 절날·쉬는 날 근무는 휴일근무 식 (오전 15h·오후 15.5h), 심야수당 없음. 경기 명절수당은 없습니다 (서울운수 2026년 7~10월 명세서에 항목 없음).</li>
-    <li>입력한 달력은 이 기기 브라우저에만 저장됩니다. "입력 내용 백업"으로 코드를 만들어 두면 다른 브라우저나 새 휴대폰에서 불러올 수 있습니다. 법률 자문이 아닙니다.</li>
+    <li>입력한 달력은 이 기기 브라우저에만 저장됩니다. "입력 내용 백업"으로 코드를 만들어 두면 다른 브라우저나 새 휴대폰에서 불러올 수 있습니다.</li>
+    <li>개인이 만든 참고용 계산기입니다. 실제 지급액은 회사 급여명세서가 기준이며, 법률 자문이 아닙니다. 쉬프트·기타 수당·상여 매월 지급은 다른 회사 내용을 참고로 넣은 것입니다.</li>
   </ul>
 </section>
 <div class="sheet" id="memoSheet" hidden role="dialog" aria-label="운행 메모">
@@ -970,7 +973,7 @@ pa:'<b>파업</b>: 파업으로 운행하지 않은 날. 그날 기본급만 빠
 mu:'<b>무급</b>: 산재·휴직·결근처럼 회사 급여가 안 나오는 날. 결근도 계산이 같아 무급으로 칠합니다. 그날 기본급·수당이 없고, 그 주 주휴와 무사고 포상금도 빠지고, 그 달을 기준으로 나오는 상여도 무급 날짜만큼 줄어듭니다. 명절수당은 그대로 나옵니다. 오래 쉬었으면 아래 버튼으로 한 달을 한 번에 칠하세요.',
 off:'<b>강집</b>(강제집행): 회사가 쉬라고 한 날. 결근이 아니라 <b>만근 유지</b>, 기본급 176h 그대로(만근 보전). 절에 쉬면 "절강집"으로 유급.',
 tr:'<b>견습</b>: 입사 전 견습 탄 날에 찍습니다(입사일 전 흐린 날짜에만 찍힘). 견습을 찍은 달은 설정에 <b>견습수당</b> 칸이 나오니 명세서 금액을 넣으세요.',
-bg:'<b>유급병가</b>: 회사가 병가 급여를 주는 특별한 경우에만 씁니다. <b>보통 병가는 "무급"으로 칠하세요.</b> 그날 기본급 8h는 병가 시급(기본은 전달 시급, 설정에서 고칠 수 있음)으로 따로 나오고 연장·야간은 없습니다. 병가만 있는 주는 주휴가 없고, 만근이 아니라 무사고 포상금도 없습니다. 상여 계산의 월기본급에서는 병가 날이 빠집니다. (2023년 2월 명세서 한 장으로 맞춘 규칙)', sh:'<b>쉬프트</b>: 쉬는 날(회색 칸)에 한 쉬프트 근무. 명세서 식대로 10h × 1.5 = 15h로 계산합니다. 다시 누르면 취소. 반 쉬프트처럼 버튼에 없는 것은 설정의 <b>기타 수당</b> 칸에 명세서 금액을 넣으세요.', sim:'<b>심야</b>: 심야 운행한 날에 누르면 4h분이 더 붙습니다. 다시 누르면 취소됩니다.',
+bg:'<b>유급병가</b>: 회사가 병가 급여를 주는 특별한 경우에만 씁니다. <b>보통 병가는 "무급"으로 칠하세요.</b> 그날 기본급 8h는 병가 시급(기본은 전달 시급, 설정에서 고칠 수 있음)으로 따로 나오고 연장·야간은 없습니다. 병가만 있는 주는 주휴가 없고, 만근이 아니라 무사고 포상금도 없습니다. 상여 계산의 월기본급에서는 병가 날이 빠집니다. (2023년 2월 명세서 한 장으로 맞춘 규칙)', sh:'<b>쉬프트</b> (<b>다른 회사 내용 · 참고용</b>): 쉬는 날(회색 칸)에 한 쉬프트 근무. 명세서 식대로 10h × 1.5 = 15h로 계산합니다. 다시 누르면 취소. 반 쉬프트처럼 버튼에 없는 것은 설정의 <b>기타 수당</b> 칸에 명세서 금액을 넣으세요.', sim:'<b>심야</b>: 심야 운행한 날에 누르면 4h분이 더 붙습니다. 다시 누르면 취소됩니다.',
 sub:'<b>대체</b>: 쉬는 날 근무를 평일 휴무와 맞바꾼(상계) 경우. 회색 칸에 오전·오후를 칠한 뒤 누르면 가산 없이 정상 근무로 계산합니다. 맞바꿔 쉰 평일은 "강집"으로 칠하세요.',
 hol:'<b>절</b>: 공휴일 켜고 끄기. 인정 안 되는 대체공휴일은 끄고, 임시공휴일·선거일은 켜세요.',
 auto:'<b>되돌림</b>: 누른 날을 처음 상태로 돌립니다.',

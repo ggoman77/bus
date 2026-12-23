@@ -266,6 +266,9 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .mpy select{font-size:17px;padding:6px 10px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:inherit}
 .cmseg{display:flex;gap:6px;margin:8px 0}.cmseg button{flex:1;min-height:40px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700}.cmseg button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .cmg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.cmg label{display:flex;flex-direction:column;font-size:13.5px;color:var(--mute)}.cmg .cmt{grid-column:1/-1;font-size:15px;color:var(--ink);font-weight:700}.cmg input{min-height:40px;font:inherit;font-size:16px;padding:4px 8px;border:1px solid var(--rule);border-radius:9px;background:var(--bg);color:var(--ink)}
+.cmpb{margin-top:14px;border:2px solid var(--teal)!important;border-radius:14px;padding:12px 14px!important;background:color-mix(in srgb,var(--teal) 9%,transparent)}
+.cmpb summary .cap{font-size:18px;font-weight:800;color:var(--teal)}.cmpb summary .cap::before{content:"🧾 "}
+.cmpb summary::after{content:"눌러서 명세서와 맞춰 보기 ▾"!important;color:var(--teal)!important;font-weight:700!important}.cmpb[open] summary::after{content:"접기 ▴"!important}
 .cmsum{display:block;font-size:14px;color:var(--mute);font-weight:500;margin-top:2px}.cmfile{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--blue);border-radius:10px;color:var(--blue);font-weight:700;cursor:pointer}
 #cmOut table{width:100%;margin-top:8px}#cmOut td{padding:5px 4px;border-bottom:1px solid var(--rule);font-size:14.5px}#cmOut td.n{text-align:right;white-space:nowrap}#cmOut tr.bad td{color:var(--red);font-weight:700}#cmOut .cmhd{font-size:16px;margin:10px 0 4px}#cmOut .cmok{color:var(--teal);font-weight:700}#cmOut .cmhint{margin:6px 0 0;padding-left:18px}#cmOut .cmhint li{margin:3px 0;font-size:14.5px}
 .mpm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -279,7 +282,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-10 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-11 판</span></p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
 
@@ -398,7 +401,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <table><tbody id="lines"></tbody></table>
   </details>
   <p class="bonus" id="bonus" hidden></p>
-  <details class="pay cmpb" id="cmpBox"><summary><span class="pt"><span class="cap">명세서와 대조</span><span class="cmsum" id="cmSum">명세서 총액을 넣어 계산기와 맞춰 보기</span></span></summary>
+  <details class="pay cmpb" id="cmpBox"><summary><span class="pt"><span class="cap">명세서와 대조</span><span class="cmsum" id="cmSum">급여총액만 넣거나 명세서 PDF를 골라 계산기와 비교</span></span></summary>
   <div class="seg cmseg" id="cmSeg"><button type="button" data-cm="hand" aria-pressed="true">① 직접 입력</button><button type="button" data-cm="pdf" aria-pressed="false">② PDF 읽기</button></div>
   <div id="cmHand"><p class="note">보고 있는 달(<b id="cmYM"></b>) 명세서에서 <b>급여총액</b>만 넣어도 됩니다. 근무내역 일수까지 넣으면 어느 줄이 다른지 짚어 줍니다.</p>
   <div class="cmg">
@@ -1097,7 +1100,7 @@ function cmHints(d,W){const K=[[0.5,'오전 하루가 오후로 바뀐 날(맞�
   if(!o.length)o.push('흔한 경우와 딱 맞지 않습니다. 교육·연차·견습·기타 수당 금액 칸, 전달 이월 금액, 아래 일수를 확인하세요');return o;}
 function renderCmp(c,rp,Sp){const key=mk(),sl=(st.m[key]||{}).slip||{};$('cmYM').textContent=`${Y}.${pad(M+1)}`;
   if(key!==cmKey){cmKey=key;document.querySelectorAll('#cmHand [data-k]').forEach(i=>{i.value=sl[i.dataset.k]??'';});}
-  const out=$('cmOut');if(!(sl.tot>0)){out.innerHTML='';$('cmSum').textContent='명세서 총액을 넣어 계산기와 맞춰 보기';return;}
+  const out=$('cmOut');if(!(sl.tot>0)){out.innerHTML='';$('cmSum').textContent='급여총액만 넣거나 명세서 PDF를 골라 계산기와 비교';return;}
   const d=sl.tot-rp.pay,W=Sp.wage;let h=`<p class="cmhd">명세서 <b>${fmt(sl.tot)}원</b> · 계산기 <b>${fmt(rp.pay)}원</b><br>`+(Math.abs(d)<=1?`<span class="cmok">✓ 원 단위까지 같습니다</span>`:`차이 <b style="color:var(--red)">${d>0?'+':'−'}${fmt(Math.abs(d))}원</b> <small>(명세서가 ${d>0?'많음':'적음'})</small>`)+'</p>';
   $('cmSum').innerHTML=Math.abs(d)<=1?'<span style="color:var(--teal)">✓ 명세서와 같음</span>':`차이 ${d>0?'+':'−'}${fmt(Math.abs(d))}원`;
   if(sl.wage&&Math.abs(sl.wage-W)>=1)h+=`<p class="note" style="color:var(--red)">명세서 시급 ${fmt(sl.wage)}원 ≠ 계산기 시급 ${fmt(W)}원. 입사 연월·일, 호봉, 설정의 "실제 반영 달"을 먼저 확인하세요.</p>`;

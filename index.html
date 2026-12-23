@@ -282,7 +282,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-13 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.23-14 판</span></p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상임금 소급분·비교</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
 
@@ -334,7 +334,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <label class="chk"><input type="checkbox" id="bm"><span>상여 매월 지급 (기본급의 50%)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px">상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사만 켜세요. 1년 금액은 같습니다.</small></span></label>
     <label class="chk"><input type="checkbox" id="myIn">명절수당도 통상임금에 포함</label>
     <label class="chk"><input type="checkbox" id="ggReal">경기 방식은 경기 실제 시급으로</label>
-    <div class="r"><label for="ggWage">경기 실제 시급 (원)<small>서울운수 1호봉 17,452원 (2026년 3.2% 인상 반영, 인상 전 16,911원 · 상여 포함). 무사고 6만 원. 그대로 두면 해마다 인상률로 거꾸로 추정 (2025 16,911 · 2024 약 15,586 · 2023 약 14,566 · 2022 약 14,006, 2021년 이전은 확인 안 됨)하고, 2호봉 이상은 서울 호봉 간격을 곱합니다. 다른 값을 넣으면 모든 해에 그 값을 씁니다</small><small id="ggWarn" style="color:var(--teal);font-weight:600;display:none"></small></label><input id="ggWage" type="number" inputmode="numeric" min="0" step="1"></div>
+    <div class="r"><label for="ggWage">경기 실제 시급 (원)<small>서울운수 1호봉 17,452원 (2026년 3.2% 인상 반영, 인상 전 16,911원 · 상여 포함). 무사고 6만 원. 그대로 두면 2026년 경기 호봉표(1호봉 17,452 ~ 13호봉 19,158)로 내 호봉 시급을 쓰고, 다른 해는 인상률로 거꾸로 추정합니다 (1호봉 2025 16,911 · 2024 약 15,586 · 2023 약 14,566 · 2022 약 14,006, 2021년 이전은 확인 안 됨). 다른 값을 넣으면 모든 해에 그 값을 씁니다</small><small id="ggWarn" style="color:var(--teal);font-weight:600;display:none"></small></label><input id="ggWage" type="number" inputmode="numeric" min="0" step="1"></div>
   </details>
   <div class="row2 firstrow"><span style="font-size:15px;font-weight:700">이 달 첫 근무 주</span>
     <div class="seg" id="first"><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div>
@@ -558,7 +558,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <ul>
 <li><b>결근·무급과 상여</b>: 그 달 기본급이 줄어든 만큼 상여도 줄어듭니다(유급 일수 ÷ 22). 연차·유급·강집은 깎이지 않습니다.</li>
 <li><b>방식별 계산식</b>: 두 번째 탭 막대 아래에서 지금·동아·우신·경기 방식을 펼치면 항목별 계산식이 나옵니다. 지금 방식은 상여를 월평균으로 더한 금액이라 막대와 같습니다.</li>
-<li><b>경기 방식</b>: 비교용. 경기 호봉표가 없어서, 경기 시급 칸을 1호봉 값(17,452원) 그대로 두면 2호봉 이상은 서울의 호봉 간 비율을 곱해 달마다 같은 호봉으로 추정합니다(예: 2026년 3호봉 약 17,834원). 해마다 경기 인상률(2026 3.2% · 2025 8.5% · 2024 7% · 2023 4%)로 1호봉을 거꾸로 추정합니다: 2025 16,911 · 2024 약 15,586 · 2023 약 14,566 · 2022 약 14,006원. 2021년 이전은 확인 안 됨이라 비교하지 않습니다. 2027년 이후는 2026년 값을 씁니다. 경기 실제 시급을 알면 그 칸에 넣으세요. 경기 실제 시급(서울운수 1호봉 17,452원)이 기본으로 켜져 있습니다.</li>
+<li><b>경기 방식</b>: 비교용. 경기 시급 칸을 1호봉 값(17,452원) 그대로 두면 2026년 경기 호봉표(3.2% 인상 적용 예상표: 2호봉 17,601 · 3호봉 17,751 · 4호봉 17,900 … 13호봉 19,158원)에서 달마다 내 호봉과 같은 호봉 시급을 씁니다. 13호봉 넘으면 13호봉 값. 다른 해는 경기 인상률(2026 3.2% · 2025 8.5% · 2024 7% · 2023 4%)로 호봉표 전체를 거꾸로 추정합니다. 1호봉: 2025 16,911 · 2024 약 15,586 · 2023 약 14,566 · 2022 약 14,006원. 2021년 이전은 확인 안 됨이라 비교하지 않습니다. 2027년 이후는 2026년 값을 씁니다. 경기 실제 시급을 알면 그 칸에 넣으세요. 경기 실제 시급(서울운수 1호봉 17,452원)이 기본으로 켜져 있습니다.</li>
 <li><b>명세서와 다를 때</b>: 이름과 사번을 가린 명세서 사진을 만든 사람에게 보내 주세요.</li>
 <li>자세한 계산 규칙은 이 화면 맨 아래 "계산 규칙과 한계"에 있습니다.</li>
 </ul>
@@ -769,7 +769,10 @@ function calc(m,c,S0){
 
 // 경기 공공버스 1호봉 시급 (해마다 인상률로 거꾸로 추정: 2026 3.2% · 2025 8.5% · 2024 7% · 2023 4%). 2021년 이전은 확인 안 됨
 const GG1={2022:14006,2023:14566,2024:15586,2025:16911,2026:17452};
-function ggEst(b){if(b!==17452&&b!==16911)return b;if(Y<2022)return 0;const g=GG1[Math.min(Y,2026)],h=hobAt(Y,M);if(h==='1'||h===1)return g;return Math.round(g*tblW(h,perOf(Y*12+M))/tblW(1,perOf(Y*12+M)));}
+// 경기 공공버스 2026 호봉표 (3.2% 인상 적용 예상표, 동료 공유). 다른 해는 1호봉 비율로 맞춤
+const GGH={1:17452,2:17601,3:17751,4:17900,5:18050,6:18200,7:18337,8:18473,9:18611,10:18747,11:18886,12:19022,13:19158};
+const ggHob=()=>Math.min(13,Math.max(1,parseInt(hobAt(Y,M))||1));
+function ggEst(b){if(b!==17452&&b!==16911)return b;if(Y<2022)return 0;const g=GG1[Math.min(Y,2026)];return Math.round(GGH[ggHob()]*g/17452);}
 const ggNA=S0=>S0.ggReal&&!S0.ggWage;
 function readSet(paid){
   const s=st.set;
@@ -834,7 +837,7 @@ function renderOut(){
     const amt=bonusFor(Y,M,true),amtE=bonusFor(Y,M),bg=Math.round(amtE-amt);
     e.hidden=false;if(!amt){e.innerHTML=`이번 달은 상여 나오는 달이지만 <b>${p[1][1]+1}~${p[0][1]+1}월분은 입사 6개월 전이라 상여가 없습니다</b>.<br><small>입사 6개월이 지난 달분부터 나와서, 첫 상여는 보통 입사 7~8개월째에 받습니다</small>`;}else e.innerHTML=`이번 달은 <b>상여 나오는 달</b>입니다 (${M+1}월 말 지급). 예상 상여 <b>${fmt(amt)}원</b>${bg>0&&!rzGot(perOf(p[0][0]*12+p[0][1]))?` (인상 반영하면 ${fmt(amtE)}원, 차액 ${fmt(bg)}원은 인상 소급분)`:''}<br><small>${p[1][1]+1}~${p[0][1]+1}월 월기본급 합 ÷ 2 (만근 기준). 급여와 따로 지급. 입사 6개월이 지난 날부터 쌓여서(중간에 들어오면 그달은 날짜만큼만), 첫 상여는 보통 입사 7~8개월째에 받습니다</small>`;}
     else e.hidden=true;}
-  {const gb=+st.set.ggWage||17452,df=gb===17452||gb===16911,na=ggNA(S0),g1=GG1[Math.min(Y,2026)],h=hobAt(Y,M),on=S0.ggReal&&df,msg=na?`${Y}년 경기 시급은 확인 안 됨 (인상률은 2023년부터만 찾음). 이 해는 경기 방식을 비교하지 않습니다.`:`경기 시급 (추정): ${Y}년 1호봉 ${fmt(g1)}원${h!=='1'?` × 서울 ${h}호봉 간격 = 약 ${fmt(S0.ggWage)}원`:''}${Y>2026?' · 2027년 이후 인상은 미정이라 2026년 값':''} (대략 비교용).`;
+  {const gb=+st.set.ggWage||17452,df=gb===17452||gb===16911,na=ggNA(S0),g1=GG1[Math.min(Y,2026)],h=hobAt(Y,M),on=S0.ggReal&&df,msg=na?`${Y}년 경기 시급은 확인 안 됨 (인상률은 2023년부터만 찾음). 이 해는 경기 방식을 비교하지 않습니다.`:`경기 시급: ${Y}년 ${ggHob()}호봉 ${Y>=2026?'':'약 '}${fmt(S0.ggWage)}원 (2026년 경기 호봉표${Y<2026?'를 그해 인상률로 거꾸로 맞춘 추정':Y>2026?' · 2027년 이후 인상은 미정':''}).`;
     for(const id of ['ggWarn','ggWarn2']){const w=$(id);w.style.display=on?'block':'none';if(on)w.textContent=msg;}}
   const mx=Math.max(...Object.values(r).filter(x=>!x.na).map(x=>x.month));
   $('bars').innerHTML=['now','donga','woosin','gg'].map(k=>r[k].na?`<div class="cb"><span>${NAME[k]}<small>시급 확인 안 됨</small></span><span class="tr"></span><span class="v"><small>확인 안 됨</small></span></div>`:`<div class="cb"><span>${NAME[k]}<small>시급 ${fmt(r[k].R)}원</small></span><span class="tr"><i style="width:${(r[k].month/mx*100).toFixed(1)}%;background:${COL[k]}"></i></span><span class="v">${fmt(r[k].month)}원</span></div>`).join('');

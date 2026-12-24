@@ -36,7 +36,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .chint b{font-weight:700}
 .chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .chip{min-height:40px;white-space:nowrap;font-size:14.5px!important;border:1px solid var(--rule);border-radius:10px;background:var(--bg);font-size:15px;font-weight:500;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:4px}
-.chip i{width:10px;height:10px;border-radius:3px;flex:none}
+.chip i{width:8px;height:8px;border-radius:2px;flex:none}#chips .chip{padding:0 2px;gap:3px;letter-spacing:-.4px}#chips .chip[data-p=sh]{flex-direction:column;gap:2px;font-size:13px!important;line-height:1.1}
 .chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
 /* calendar */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:6px}
@@ -291,7 +291,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.24-15 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.24-16 판</span></p>
   <p class="sub" style="font-size:13.5px;margin-top:4px">개인이 만든 <b>참고용</b> 계산기입니다. 실제 지급액은 회사 급여명세서가 기준이고, 서울매일버스(신흥기업운수) 단협 기준이라 회사마다 조금 다를 수 있습니다.</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div class="ybinfo" id="ybInfo" aria-live="polite"></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
@@ -351,6 +351,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <div class="row2 firstrow"><span style="font-size:15px;font-weight:700">이 달 첫 근무 주</span>
     <div class="seg" id="first"><button type="button" data-v="am">오전</button><button type="button" data-v="pm">오후</button></div>
     <small style="color:var(--mute);font-size:12.5px;flex-basis:100%">근무 주마다 오전·오후가 번갈아 채워지고, 다음 달로도 이어집니다. 한 달만 맞춰 고르면 그 뒤 달은 저절로 맞습니다</small></div>
+  <div class="calwrap">
   <div class="tools">
   <div class="mnav" style="display:none">
     <button type="button" id="prev" aria-label="이전 달">‹</button>
@@ -382,6 +383,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <p class="chint" id="chint" aria-live="polite"></p>
   <div class="bkwarn" id="holWarn" hidden>⚠ <b>이 해는 공휴일이 들어 있지 않습니다.</b> 절수당·명절수당이 빠진 금액입니다. 절인 날은 "절" 버튼으로 직접 켜세요.</div>
   <div class="cal" id="cal" aria-live="polite"></div>
+  </div>
   <div class="legend">
     <span><i class="lg" style="background:var(--rest)"></i>쉬는 날</span><span><i class="lg" style="box-shadow:inset 0 0 0 2px var(--amber)"></i>추가</span><span><i class="lg" style="box-shadow:inset 0 0 0 2px var(--blue)"></i>대체</span><span><b style="color:var(--red)">빨강</b>절</span><span><i class="lgc"></i>심야</span>
   </div>

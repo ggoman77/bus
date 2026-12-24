@@ -381,7 +381,7 @@ body[data-tab=pay] #v2bk.on{display:block}
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기 <span class="v2tag">버전 2</span></h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· V2 · 12.25-4 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· V2 · 12.25-5 판</span></p>
   <p class="sub" style="font-size:13.5px;margin-top:4px">개인이 만든 <b>참고용</b> 계산기입니다. 실제 지급액은 회사 급여명세서가 기준이고, 서울매일버스(신흥기업운수) 단협 기준이라 회사마다 조금 다를 수 있습니다.</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div class="ybinfo" id="ybInfo" aria-live="polite"></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
@@ -722,7 +722,7 @@ const HOL={
 '2034-01-01':'신정','2034-02-18':'설 전날','2034-02-19':'설날','2034-02-20':'설 다음날','2034-02-21':'대체공휴일','2034-03-01':'삼일절','2034-05-01':'노동절','2034-05-05':'어린이날','2034-05-25':'부처님오신날','2034-05-31':'지방선거','2034-06-06':'현충일','2034-07-17':'제헌절','2034-08-15':'광복절','2034-09-26':'추석 전날','2034-09-27':'추석','2034-09-28':'추석 다음날','2034-10-03':'개천절','2034-10-09':'한글날','2034-12-25':'성탄절',
 '2035-01-01':'신정','2035-02-07':'설 전날','2035-02-08':'설날','2035-02-09':'설 다음날','2035-03-01':'삼일절','2035-03-28':'대통령 선거','2035-05-01':'노동절','2035-05-05':'어린이날','2035-05-07':'대체공휴일','2035-05-15':'부처님오신날','2035-06-06':'현충일','2035-07-17':'제헌절','2035-08-15':'광복절','2035-09-15':'추석 전날','2035-09-16':'추석','2035-09-17':'추석 다음날','2035-09-18':'대체공휴일','2035-10-03':'개천절','2035-10-09':'한글날','2035-12-25':'성탄절'};
 const MYEONG={'2024-09':['추석',350000],'2025-01':['설',300000],'2025-10':['추석',350000],'2026-02':['설',300000],'2026-09':['추석',350000],'2027-02':['설',300000],'2027-09':['추석',350000],'2028-01':['설',300000],'2028-10':['추석',350000],'2029-02':['설',300000],'2029-09':['추석',350000],'2030-02':['설',300000],'2030-09':['추석',350000],'2031-01':['설',300000],'2031-10':['추석',350000],'2032-02':['설',300000],'2032-09':['추석',350000],'2033-01':['설',300000],'2033-09':['추석',350000],'2034-02':['설',300000],'2034-09':['추석',350000],'2035-02':['설',300000],'2035-09':['추석',350000]};
-const NAME={now:'지금 방식',donga:'동아운수 176시간',woosin:'삼성·우신 209시간',gg:'경기 공공버스 (서울운수 기준)'};
+const NAME={now:'지금 방식',donga:'동아 176시간',woosin:'우신 209시간',gg:'경기 공공버스 (서울운수 기준)'};
 const COL={now:'var(--grey)',donga:'var(--blue)',woosin:'var(--amber)',gg:'var(--teal)'};
 const LBL={bg:'유급병가',sh:'쉬프트',am:'오전',pm:'오후',la:'연차',yu:'유급',ab:'무급',mu:'무급',pa:'파업',hf:'반일',off:'강집'};
 const $=id=>document.getElementById(id);
@@ -1012,7 +1012,7 @@ function renderSg(){
   renderSgCases(g.m);
   $('sgCap').textContent=picked?'체크한 소송 소급분 합계 (세전)':'1차 + 2차 소급분 합계 (세전) · 체크 안 함';
   $('sgTotal').innerHTML=`${fmt(tot)}<small>원</small>`;
-  const nm=g.m==='donga'?'동아운수 176시간':'삼성·우신 209시간';
+  const nm=g.m==='donga'?'동아 176시간':'우신 209시간';
   $('sgNote').innerHTML=n?`${nm} · ${parts.join(' + ')} · ${n}개월 · 월평균 ${fmt(tot/n)}원<br><small>${picked?'위 표에서 체크한 소송 기준입니다.':'위 표에서 참여한 소송을 체크하면 그 기준으로 바뀝니다. 지금은 1차(처음 참여) + 2차 기준입니다.'}</small>`+(g.int?`<br>지연이자 약 <b>${fmt(it)}원</b> → 이자 포함 약 <b>${fmt(tot+it)}원</b>`:''):'입사 연월이 소송 기간보다 늦습니다.';
   syncQS();
   const ys=Object.keys(by).sort();$('sgRows').innerHTML=ys.map(y=>`<tr><td>${y}년</td><td>${fmt(by[y].s)}<small class="bs">${by[y].n}개월 · 월평균 ${fmt(by[y].s/by[y].n)}</small></td></tr>`).join('')+(n?`<tr class="tot"><td>합계</td><td>${fmt(tot)}</td></tr>`:'');

@@ -299,7 +299,7 @@ header.band .sub{color:#d6efe8;margin:2px auto 0;font-size:12px!important;line-h
 .tabs{background:var(--bg);border-bottom:0!important;padding-top:6px}
 /* 급여 금액을 맨 위로 */
 main.band{padding:8px}
-main>section.out{order:-1;position:static;background:linear-gradient(135deg,#0b6b58,#128c72);color:#fff;border-radius:22px;padding:16px}
+main>section.out{background:linear-gradient(135deg,#0b6b58,#128c72);color:#fff;border-radius:22px;padding:16px}
 .out>details.pay:first-child .cap,.out>details.pay:first-child .big,.out>details.pay:first-child .big small{color:#fff}
 .out>details.pay:first-child summary::after{color:#ffe27a}
 .out>details.pay:first-child{border:0}
@@ -341,12 +341,47 @@ main.band{padding:6px 4px}
 main>section[aria-label="근무 달력"]{padding:6px 4px}
 .chint{font-size:12px;line-height:1.35;padding:6px 8px}
 .toast{top:calc(var(--tabh,100px) + 8px);bottom:auto!important;z-index:50;width:max-content;max-width:92vw;border:2px solid var(--blue)}
+/* 달력을 먼저, 급여 금액은 고정바에 항상 표시 */
+#v2tot{grid-column:1/-1;display:none;justify-content:center;align-items:baseline;gap:8px;width:100%;max-width:420px;justify-self:center;border:0;border-radius:999px;background:#0b6b58;color:#fff;min-height:30px!important;padding:1px 12px!important}
+.tabs #v2tot{background:#0b6b58;color:#fff;border:0;border-radius:999px;font-size:13px}
+.tabs #v2tot b{font-size:17px}
+.tabs #v2tot span:last-child{color:#ffe27a}
+body[data-tab=pay] .tabs #v2tot{display:flex}
+header.band .sub+.sub{font-size:11px!important;opacity:.85;margin-top:2px!important}
+/* 첫 근무 주 설명은 버튼 바로 아래, 작게 / 오늘 날짜 */
+.v2first{font-size:11.5px!important;line-height:1.35!important;margin:2px 0!important}
+.day.v2today{outline:3px solid #ff5c5c;outline-offset:-1px}
+.day.v2today .n::before{content:"오늘 ";font-size:9px;color:#ff5c5c;vertical-align:middle}
+/* 오늘 버튼 · 근무 일수 요약 · 얇은 머리글 */
+.v2row{grid-column:1/-1;display:none;gap:6px;justify-content:center;width:100%;max-width:470px;justify-self:center}
+body[data-tab=pay] .v2row{display:flex}
+.v2row #v2tot{flex:1;width:auto}
+.tabs #v2now{min-height:30px!important;border-radius:999px;font-size:13px!important;padding:0 12px!important;border:1.5px solid #ff5c5c;color:var(--ink);background:var(--card)}
+#v2sum{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:4px 0;font-size:12.5px}
+#v2sum b{background:var(--rest);color:var(--ink);border-radius:999px;padding:1px 10px}
+#v2sum b.am{background:light-dark(#cfdcff,#1d2b4f)}
+#v2sum b.pm{background:light-dark(#ffe2ab,#3b2c10)}
+header.band{padding:6px 10px!important}
+header.band h1{font-size:17px!important}
+header.band .sub{font-size:11px!important;line-height:1.3!important;margin-top:1px!important}
+header.band .sub+.sub{font-size:10.5px!important}
+/* 백업 알림 · 버튼판 자동 숨김 · 달력 사진 */
+body.v2nocal #chips{display:none}
+#v2bk{display:none;margin:6px 8px;padding:10px 12px;border:2px solid #e8a33d;border-radius:14px;background:var(--card);font-size:13.5px}
+body[data-tab=pay] #v2bk.on{display:block}
+#v2bk div{display:flex;gap:6px;margin-top:6px}
+#v2bk button,#v2img button,#v2shot{min-height:40px;border-radius:999px;border:1.5px solid var(--blue);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:0 14px}
+#v2shot{display:block;width:100%;margin:8px 0}
+#v2img{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+#v2img img{max-width:100%;max-height:70vh;border-radius:12px}
+#v2img p{color:#fff;margin:0;font-size:13px;text-align:center}
+#v2img div{display:flex;gap:8px}
 </style>
 </head>
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기 <span class="v2tag">버전 2</span></h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.24-16 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· V2 · 12.25-4 판</span></p>
   <p class="sub" style="font-size:13.5px;margin-top:4px">개인이 만든 <b>참고용</b> 계산기입니다. 실제 지급액은 회사 급여명세서가 기준이고, 서울매일버스(신흥기업운수) 단협 기준이라 회사마다 조금 다를 수 있습니다.</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div class="ybinfo" id="ybInfo" aria-live="polite"></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
@@ -1231,5 +1266,69 @@ fillSet();render();showHint();
 window.__bus={calc,counts,set:(y,m)=>{Y=y;M=m;syncWage();render();},st:()=>st,apply,setPaint:p=>{paint=p}};
 }
 </script>
-</body>
+<script>
+(()=>{const nav=document.querySelector('nav.tabs'),tot=document.getElementById('total'),out=document.querySelector('section.out');
+if(!nav||!tot||!out)return;
+const b=document.createElement('button');b.type='button';b.id='v2tot';b.setAttribute('aria-label','급여 내역으로 이동');
+b.innerHTML='<span>급여 예상</span><b></b><span>내역 ▾</span>';
+const info=document.getElementById('ybInfo');info.after(b);
+const t=[...document.querySelectorAll('section[aria-label="근무 달력"] *')].find(p=>!p.children.length&&p.textContent.trim().startsWith('근무 주마다'));
+if(t)t.classList.add('v2first');
+const cal=document.querySelector('.cal'),ym=document.querySelector('.ybb');
+const row=document.createElement('div');row.className='v2row';b.before(row);row.append(b);
+const now=document.createElement('button');now.type='button';now.id='v2now';now.textContent='오늘';now.setAttribute('aria-label','이번 달로 가기');row.append(now);
+now.addEventListener('click',()=>{const d=new Date(),m=ym.textContent.match(/(\d{4})년\s*(\d{1,2})월/),n=nav.querySelector('.ymbar [data-yb="1"]');if(!m||!n)return;
+const diff=(d.getFullYear()*12+d.getMonth())-(+m[1]*12+ +m[2]-1);if(diff){n.dataset.yb=diff;n.click();n.dataset.yb='1';}window.scrollTo({top:0,behavior:'smooth'})});
+const sum=document.createElement('p');sum.id='v2sum';const wr=cal&&(cal.parentElement.querySelector(':scope>.dowrow')?cal.parentElement:cal);if(wr)wr.before(sum);
+const count=()=>{let a=0,p=0,r=0,e=0;document.querySelectorAll('.cal .day:not(.blank)').forEach(c=>{if(!c.querySelector('.n'))return;const x=(c.querySelector('.t')||{}).textContent||'';
+if(x.includes('오전'))a++;else if(x.includes('오후'))p++;else if(x==='휴무'||x==='주휴')r++;else e++;});
+const h='<b class="am">오전 '+a+'</b><b class="pm">오후 '+p+'</b><b>휴무·주휴 '+r+'</b>'+(e?'<b>기타 '+e+'</b>':'');if(sum.innerHTML!==h)sum.innerHTML=h;};
+const mark=()=>{count();const d=new Date(),m=ym&&ym.textContent.match(/(\d{4})년\s*(\d{1,2})월/),same=m&&+m[1]===d.getFullYear()&&+m[2]===d.getMonth()+1;
+document.querySelectorAll('.cal .day').forEach(c=>{const n=c.querySelector('.n');c.classList.toggle('v2today',!!(same&&n&&parseInt(n.textContent,10)===d.getDate()))})};
+if(cal){new MutationObserver(mark).observe(cal.parentElement,{childList:true,subtree:true,characterData:true});if(ym)new MutationObserver(mark).observe(ym,{childList:true,subtree:true,characterData:true});mark();
+document.addEventListener('visibilitychange',mark);}
+const sync=()=>{b.querySelector('b').textContent=tot.textContent};
+new MutationObserver(sync).observe(tot,{childList:true,subtree:true,characterData:true});sync();
+b.addEventListener('click',()=>{window.scrollTo({top:out.getBoundingClientRect().top+window.scrollY-nav.offsetHeight-6,behavior:'smooth'})});
+})();
+</script><script>
+(()=>{const $=i=>document.getElementById(i),KEY='busV2bk',DAY=864e5;
+const get=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},put=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+/* 1. 백업 알림: 30일마다 */
+const main=document.querySelector('main'),box=document.createElement('div');box.id='v2bk';
+box.innerHTML='<b>💾 백업할 때가 됐어요</b><br>근무 기록은 이 휴대폰 브라우저에만 저장됩니다.<div><button type="button" data-a="go">백업하러 가기</button><button type="button" data-a="later">7일 뒤에</button></div>';
+if(main)main.before(box);
+const due=()=>{const o=get(),n=Date.now();box.classList.toggle('on',!(o.done&&n-o.done<30*DAY)&&!(o.snooze&&n<o.snooze))};due();
+box.addEventListener('click',e=>{const a=e.target.dataset.a;if(a==='later'){const o=get();o.snooze=Date.now()+7*DAY;put(o);due()}
+if(a==='go'){const t=document.querySelector('.tabs button[data-tab=set]'),d=$('bk');if(t)t.click();if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'center'}),150)}}});
+['bkCopy','bkShare'].forEach(i=>{const b=$(i);if(b)b.addEventListener('click',()=>{if(($('bkOut')||{}).value){put({done:Date.now()});due()}})});
+/* 2. 달력이 안 보이면 버튼판 숨김 */
+const cal=document.querySelector('.cal .day').closest('.cal'),nav=document.querySelector('nav.tabs');
+let tick=0;const chk=()=>{tick=0;if(!cal)return;const r=cal.getBoundingClientRect();document.body.classList.toggle('v2nocal',r.height>0&&(r.bottom<nav.offsetHeight+40||r.top>innerHeight-90))};
+const later=()=>{if(!tick)tick=requestAnimationFrame(chk)};addEventListener('scroll',later,{passive:true});addEventListener('resize',later);document.addEventListener('click',()=>setTimeout(chk,50));chk();
+/* 7. 달력을 사진으로 */
+const lg=document.querySelector('.legend');if(!cal||!lg)return;
+const btn=document.createElement('button');btn.type='button';btn.id='v2shot';btn.textContent='📷 이번 달 근무표 사진으로 저장·공유';lg.after(btn);
+const solid=c=>c&&c!=='transparent'&&!/, 0\)$/.test(c);
+function draw(){const W=720,cw=98,gap=4,ch=104,top=150,cells=[...cal.querySelectorAll('.day')],rows=Math.ceil(cells.length/7),H=top+rows*(ch+gap)+20;
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),bs=getComputedStyle(document.body),ink=bs.color,bg=solid(bs.backgroundColor)?bs.backgroundColor:'#fff';
+g.fillStyle=bg;g.fillRect(0,0,W,H);g.textAlign='center';g.textBaseline='middle';const font=(n,w)=>g.font=(w||700)+' '+n+'px "Noto Sans KR",sans-serif';
+g.fillStyle=ink;font(38);g.fillText(document.querySelector('.ybb').textContent.replace(/[▾●]/g,'').trim()+' 근무표',W/2,48);
+'일월화수목금토'.split('').forEach((d,i)=>{font(24);g.fillStyle=i?ink:'#e0524a';g.fillText(d,5+i*(cw+gap)+cw/2,120)});
+const path=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+cells.forEach((c,i)=>{const n=c.querySelector('.n');if(!n)return;const x=5+(i%7)*(cw+gap),y=top+Math.floor(i/7)*(ch+gap),s=getComputedStyle(c);
+path(x,y,cw,ch,14);if(solid(s.backgroundColor)){g.fillStyle=s.backgroundColor;g.fill()}
+const bw=parseFloat(s.borderTopWidth);if(bw){g.lineWidth=bw*2;g.strokeStyle=s.borderTopColor;g.stroke()}
+const items=[...c.children].filter(e=>e.textContent.trim()),sizes=items.map(e=>e.classList.contains('n')?30:e.classList.contains('t')?24:17),total=sizes.reduce((a,b)=>a+b+6,0);let cy=y+(ch-total)/2;
+items.forEach((e,j)=>{const es=getComputedStyle(e),mid=cy+(sizes[j]+6)/2;font(sizes[j]);g.fillStyle=es.color;g.fillText(e.textContent.trim(),x+cw/2,mid,cw-6);
+const eb=parseFloat(es.borderTopWidth);if(eb&&e===n){g.lineWidth=3;g.strokeStyle=es.borderTopColor;g.beginPath();g.arc(x+cw/2,mid,21,0,7);g.stroke()}cy+=sizes[j]+6})});
+return cv}
+btn.addEventListener('click',()=>{const cv=draw(),url=cv.toDataURL('image/png'),name='근무표_'+document.querySelector('.ybb').textContent.replace(/[^0-9]+/g,'_').replace(/^_|_$/g,'')+'.png';
+const o=document.createElement('div');o.id='v2img';o.innerHTML='<img alt="이번 달 근무표"><p>안 될 때는 사진을 길게 눌러 저장하세요</p><div><button type="button" data-a="share">공유</button><button type="button" data-a="save">저장</button><button type="button" data-a="close">닫기</button></div>';
+o.querySelector('img').src=url;document.body.append(o);
+cv.toBlob(bl=>{const f=new File([bl],name,{type:'image/png'}),ok=!!(navigator.canShare&&navigator.canShare({files:[f]}));if(!ok)o.querySelector('[data-a=share]').remove();
+o.addEventListener('click',e=>{const a=e.target.dataset.a;if(a==='close'||e.target===o)o.remove();if(a==='share')navigator.share({files:[f]}).catch(()=>{});
+if(a==='save'){const l=document.createElement('a');l.href=url;l.download=name;document.body.append(l);l.click();l.remove()}})})});
+})();
+</script></body>
 </html>

@@ -286,7 +286,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.24-6 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.24-7 판</span></p>
   <p class="sub" style="font-size:13.5px;margin-top:4px">개인이 만든 <b>참고용</b> 계산기입니다. 실제 지급액은 회사 급여명세서가 기준이고, 서울매일버스(신흥기업운수) 단협 기준이라 회사마다 조금 다를 수 있습니다.</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
@@ -1006,7 +1006,7 @@ function apply(d){
   else if(paint==='sub'){if(t==='work'){toast('대체는 쉬는 날(회색 칸)에 쓰는 버튼입니다');return;}if(!wk){toast('먼저 오전이나 오후를 칠한 뒤 대체를 누르세요');return;}e.sub=!e.sub;}
   else if(paint==='sh'){if(t==='work'){toast('쉬프트는 쉬는 날(회색 칸)에 쓰는 버튼입니다');return;}if(e.s==='sh')delete m.d[d];else{e.s='sh';e.sim=false;e.sub=false;}}
   else if(paint==='auto'){delete m.d[d];}
-  else if(['am','pm','la','yu','ab','mu','pa','hf','off'].includes(paint)&&m.d[d]&&m.d[d].s===paint){delete m.d[d];toast('같은 버튼을 한 번 더 눌러 처음 상태로 되돌렸습니다');}
+  else if(['am','pm','la','yu','ab','mu','pa','hf','off','bg'].includes(paint)&&m.d[d]&&m.d[d].s===paint){delete m.d[d];toast('같은 버튼을 한 번 더 눌러 처음 상태로 되돌렸습니다');}
   else if(['la','yu','ab','mu','pa','hf','bg'].includes(paint)&&t!=='work'){toast('연차·유급·무급·파업·반일·병가는 근무일에만 넣을 수 있습니다');return;}
   else{e.s=paint;if(paint==='off'||!['am','pm'].includes(paint)){e.sim=false;e.sub=false;}
     if(t!=='work'&&paint==='off')delete m.d[d];

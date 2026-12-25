@@ -168,10 +168,10 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .ytab th small{font-size:11.5px}
 /* 월별 금액: 한 달 한 줄, 12달이 한 화면에 */
 .y12{table-layout:fixed;font-variant-numeric:tabular-nums}.y12 th{padding:4px 2px}.y12 th:first-child{width:17%}.y12 td,.y12 td:last-child{font-size:14px;padding:4px 1px;letter-spacing:-.3px;line-height:1.5}.y12 td:last-child{font-weight:700}.y12 td:nth-child(3){color:var(--mute)}#yrsBox[open]{padding-left:7px;padding-right:7px}#yrsBox summary,#yrsBox .y12n{padding-left:5px;padding-right:5px}.y12.y5{table-layout:auto}.y12.y5 th{font-size:12px;white-space:nowrap;padding:4px 0 4px 4px}.y12.y5 th:first-child{width:auto;padding-left:3px}.y12.y5 td,.y12.y5 td:last-child{font-size:12.5px;padding:7px 0 7px 4px;letter-spacing:-.5px;vertical-align:middle}.y12.y5 td:first-child{padding-left:3px;font-size:13px;font-weight:600}.y12.y5.many td,.y12.y5.many td:last-child{padding-top:3px;padding-bottom:3px}.y12.y5 .cur td:nth-child(2),.y12.y5 .cur td:nth-child(3),.y12.y5 .cur td:nth-child(4){font-weight:500}.y12.y5 td:nth-child(4){color:var(--mute)}@media(min-width:600px){.y12.y5 td,.y12.y5 td:last-child{font-size:14.5px;letter-spacing:0}}/* 휴대폰: 월별 금액·연도별 연봉은 양옆 여백 없이 화면 끝까지, 글씨 크게 */
-@media(max-width:599px){.ywide[open]{margin-left:-14px;margin-right:-14px;border-left:0;border-right:0;border-radius:0;padding-left:6px;padding-right:6px}.ywide[open] summary,.ywide[open] .y12n{padding-left:8px!important;padding-right:8px!important}.y12:not(.y5) th{font-size:13.5px}.y12:not(.y5) td,.y12:not(.y5) td:last-child{font-size:15.5px;line-height:1.35}.y12:not(.y5) .tot td,.y12:not(.y5) .tot td:last-child{font-size:15px}.y12:not(.y5) td:first-child,.y12:not(.y5) th:first-child{padding-left:4px}.y12:not(.y5) td:last-child,.y12:not(.y5) th:last-child{padding-right:4px}.y12.y5 th{font-size:13px}.y12.y5 td,.y12.y5 td:last-child{font-size:13.8px}.y12.y5 td:first-child{font-size:14px;padding-left:4px}.y12.y5 td:last-child,.y12.y5 th:last-child{padding-right:4px}}
+@media(max-width:599px){.ywide[open]{margin-left:-14px;margin-right:-14px;border-left:0;border-right:0;border-radius:0;padding-left:6px;padding-right:6px}.ywide[open] summary,.ywide[open] .y12n{padding-left:8px!important;padding-right:8px!important}.y12:not(.y5) th{font-size:13.5px}.y12:not(.y5) td,.y12:not(.y5) td:last-child{font-size:15.5px;line-height:1.3;padding-top:3px;padding-bottom:3px}.y12:not(.y5) .yall td,.y12:not(.y5) .yall td:last-child{font-size:16px;padding-top:5px;padding-bottom:5px}.y12:not(.y5) .yall td[colspan]{font-size:13.5px}.y12:not(.y5) .tot td,.y12:not(.y5) .tot td:last-child{font-size:15px}.y12:not(.y5) td:first-child,.y12:not(.y5) th:first-child{padding-left:4px}.y12:not(.y5) td:last-child,.y12:not(.y5) th:last-child{padding-right:4px}.y12.y5 th{font-size:13px}.y12.y5 td,.y12.y5 td:last-child{font-size:13.8px}.y12.y5 td:first-child{font-size:14px;padding-left:4px}.y12.y5 td:last-child,.y12.y5 th:last-child{padding-right:4px}}
 @media(min-width:400px) and (max-width:599px){.y12.y5 td,.y12.y5 td:last-child{font-size:15px}.y12.y5 td:first-child{font-size:15px}}
 @media(max-width:345px){.y12:not(.y5) td,.y12:not(.y5) td:last-child,.y12:not(.y5) .tot td,.y12:not(.y5) .tot td:last-child{font-size:13.5px}.y12.y5 td,.y12.y5 td:last-child{font-size:12px;letter-spacing:-.6px;padding-left:3px}.y12.y5 td:first-child{font-size:12.5px}}
-.y12 .tot td{font-size:13.5px;color:var(--ink)}.y12 td[colspan]{color:var(--mute);font-weight:400!important}.ymon:has(.y12)[open] summary{min-height:42px}.ymon .y12n{margin:0 0 2px;font-size:12.5px;line-height:1.4}
+.y12 .tot td{font-size:13.5px;color:var(--ink)}.y12 .yall td{color:var(--blue);font-weight:700;border-bottom:0}.y12 .tot:has(+.yall) td{border-bottom:1px solid var(--rule)}.ywide{scroll-margin-top:calc(var(--tabh,170px) + 2px)}.y12 td[colspan]{color:var(--mute);font-weight:400!important}.ymon:has(.y12)[open] summary{min-height:42px}.ymon .y12n{margin:0 0 2px;font-size:12.5px;line-height:1.4}
 .edot{font-style:normal;color:var(--blue);font-size:10px;margin-left:3px;vertical-align:middle}
 .ytab tr.cur td{background:var(--panel);font-weight:700}
 .ymon{border:1px solid var(--rule);border-radius:12px;padding:0 12px;margin:4px 0 10px;background:var(--bg)}
@@ -315,7 +315,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.25-24 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.26-1 판</span></p>
   <p class="sub hd1"><b>참고용</b> · 실제 금액은 회사 명세서를 보세요</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div class="ybrow"><div class="ybinfo" id="ybInfo" aria-live="polite"></div><button type="button" id="ybPay" aria-label="이번 달 급여 예상, 누르면 내역으로 이동"><small>급여 예상 ▾</small><b id="ybPayV"></b></button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
@@ -465,7 +465,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <h2 id="yTitle" style="font-size:22px">1년으로 보면</h2>
   <p class="note">달력에 입력한 대로 계산합니다. 입력하지 않은 달은 만근으로 봅니다.</p><details class="more"><summary>자세히</summary><div><p>입력하지 않은 달은 만근, 오전·오후 번갈아 근무, 추가근무·심야 없음으로 계산합니다.</p><p>급여는 근무한 다음 달 13일에, 상여는 두 달 근무분이 그다음 달 말(1·3·5·7·9·11월 말)에 나옵니다.</p><p>연봉은 근무한 달로 세어서 12월 급여(다음 해 1월 13일 지급)와 11~12월분 상여(다음 해 1월 말 지급)까지 그해에 넣었습니다. 연말정산도 근무한 해로 합니다.</p><p>월별 금액에서 상여는 두 달 중 뒤 달(2·4·6·8·10·12월) 줄에 적습니다.</p></div></details>
   <div class="ybig"><div><p class="cap">연봉 예상 (세전)</p><div class="big" id="yTotal">0<small>원</small></div></div><p class="note" id="yNote"></p></div>
-  <details class="ymon ywide"><summary>월별 금액 (1~12월)</summary><p class="note y12n"><span style="color:var(--blue)">●</span> 입력·확인한 달 · <span id="yBon"></span></p><div style="overflow-x:auto"><table class="ytab y12"><thead><tr><th>월</th><th>급여</th><th>상여</th><th>합계</th></tr></thead><tbody id="yRows"></tbody></table></div></details>
+  <details class="ymon ywide"><summary>월별 금액 (1~12월)</summary><div style="overflow-x:auto"><table class="ytab y12"><thead><tr><th>월</th><th>급여</th><th>상여</th><th>합계</th></tr></thead><tbody id="yRows"></tbody></table></div><p class="note y12n" style="margin-top:6px"><span style="color:var(--blue)">●</span> 입력·확인한 달 · <span id="yBon"></span></p></details>
   <details class="ymon ywide" id="yrsBox"><summary>연도별 연봉</summary><p class="note y12n">소급 = 늦게 합의된 인상분 · 줄을 누르면 그 해로 이동<span id="yrsN"></span></p><div style="overflow-x:auto"><table class="ytab y12 y5"><thead><tr><th>연도</th><th>급여</th><th>상여</th><th>소급</th><th>연봉</th></tr></thead><tbody id="yrsRows"></tbody></table></div></details>
 </section>
 
@@ -568,7 +568,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>임금 인상 소급분</b>: 급여 탭 "1년으로 보면" 아래 칸에 합계가 나오고, 연봉 예상에도 "아직 못 받은 돈"으로 더해집니다. 이미 받았으면 그 해 줄의 <b>받았으면 체크</b>를 누르세요. 소급분 칸과 달마다 보이는 "인상 소급분" 줄이 사라지고, 연봉에는 "받음"으로 남습니다(체크를 풀면 다시 보임).</li>
 <li><b>입사 전 달</b>: 입사 연월을 넣으면 그 전 달은 급여 예상이 "입사 전"으로만 나오고, 1년 합계에서도 빠집니다. 월평균도 입사 후 개월 수로 나눕니다.</li>
 <li><b>연도별 연봉</b>: 급여 탭 "1년으로 보면" 아래 "연도별 연봉"을 펼치면 입사한 해부터 올해까지 해마다 연봉(급여·상여·인상 소급분)이 나옵니다. 줄을 누르면 그 해로 넘어갑니다.</li>
-<li><b>1년 합계의 상여</b>: 연말정산처럼 근무한 해로 셉니다. 1~2월분 상여(3월 말 지급)부터 11~12월분 상여(다음 해 1월 말 지급)까지 그해에 넣고, 월별 금액에서 상여는 2·4·6·8·10·12월 줄에 나옵니다(그다음 달 말 지급, 2월 줄 = 3월 말).</li>
+<li><b>1년 합계의 상여</b>: 연말정산처럼 근무한 해로 셉니다. 1~2월분 상여(3월 말 지급)부터 11~12월분 상여(다음 해 1월 말 지급)까지 그해에 넣고, 월별 금액에서 상여는 2·4·6·8·10·12월 줄에 나옵니다(그다음 달 말 지급, 2월 줄 = 3월 말). 표 맨 아래 "연봉" 줄은 급여 + 상여 합계에 인상 소급분까지 더한 금액으로, 위쪽 큰 글씨 "연봉 예상"과 같습니다.</li>
 </ul>
 
 <h3>통상임금 소급분</h3>
@@ -920,7 +920,7 @@ function renderYear(){
   }
   Y=sy;M=sm;
   {const e=$('cmpY');if(e)e.textContent=`${yy}년`;}
-  $('yRows').innerHTML=rows+`<tr class="tot"><td>합계</td><td>${fmt(pay)}</td><td>${fmt(bon)}</td><td>${fmt(pay+bon)}</td></tr>`;$('yBon').textContent=st.set.bm?'상여는 매월 급여와 같이':'상여는 다음 달 말 지급';
+  $('yRows').innerHTML=rows+`<tr class="tot"><td>${gapY+gapR>0?'합계':'연봉'}</td><td>${fmt(pay)}</td><td>${fmt(bon)}</td><td>${fmt(pay+bon)}</td></tr>`+(gapY+gapR>0?`<tr class="yall"><td>연봉</td><td colspan="2">+ 인상 소급 ${fmt(gapY+gapR)}</td><td>${fmt(pay+bon+gapY+gapR)}</td></tr>`:'');$('yBon').textContent=st.set.bm?'상여는 매월 급여와 같이':'상여는 다음 달 말 지급';
   const yAll=pay+bon+gapY+gapR;$('yTotal').innerHTML=`${fmt(yAll)}<small>원</small>`;
   $('yNote').textContent=`급여 ${fmt(pay)}원 + 상여 ${fmt(bon)}원`+(gapY>0?` + 인상 소급분 ${fmt(gapY)}원(아직 못 받은 돈)`:'')+(gapR>0?` + 인상 소급분 ${fmt(gapR)}원(받음)`:'')+(nM?` · 월평균 ${fmt(yAll/nM)}원`:'')+(nM&&nM<12?` (입사 후 ${nM}개월)`:'')+(nM?'':' · 입사 전 해');
   try{renderRz()}catch(e){}try{renderYears()}catch(e){}
@@ -1126,7 +1126,9 @@ function ybFill(){const y=ybPY;$('ybpY').textContent=y+'년'+([0,1,2,3,4,5,6,7,8
 // 고정바 높이만큼 아래에 오전·오후 버튼 줄을 붙임
 {const n=document.querySelector('nav.tabs'),f=()=>document.documentElement.style.setProperty('--tabh',Math.floor(n.getBoundingClientRect().height)+'px'),g=()=>{const t=document.querySelector('.tools'),c=t&&t.querySelector('.chip');if(c&&c.offsetParent)document.documentElement.style.setProperty('--toolup',Math.max(0,Math.floor(c.getBoundingClientRect().top-t.getBoundingClientRect().top)-6)+'px');};f();g();if(window.ResizeObserver)new ResizeObserver(g).observe(document.querySelector('.tools'));if(window.ResizeObserver)new ResizeObserver(f).observe(n);window.addEventListener('resize',f);}
 function ybInfoSync(){const e=$('ybInfo');if(!e)return;const s=st.set,pw=paidW(Y,M),w=wage();e.innerHTML=`${s.join?'입사 '+s.join.replace('-','.'):'<em>입사 미입력</em>'} · ${hobAt(Y,M)}호봉<br>시급 ${fmt(pw)}원${pw!==w?' (인상 전)':''}`;const nj=$('noJoin');nj.hidden=!!s.join;if(!s.join)$('njH').textContent=hobAt(Y,M)+'호봉';}
-// 고정바: 오늘 버튼 · 급여 예상 (누르면 내역으로)
+// 월별·연도별 표를 펼치면 제목이 고정바 바로 아래로 오게
+document.querySelectorAll('.ywide>summary').forEach(x=>x.addEventListener('click',()=>setTimeout(()=>{const d=x.parentNode;if(d.open)d.scrollIntoView({block:'start',behavior:'smooth'});},60)));
+// 고정바: 급여 예상 (누르면 내역으로)
 {const v=$('ybPayV'),t=$('total'),f=()=>{v.textContent=t.textContent;};new MutationObserver(f).observe(t,{childList:true,subtree:true,characterData:true});f();
 const go=e=>{const y=e.getBoundingClientRect().top+scrollY-document.querySelector('nav.tabs').offsetHeight-8;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});};
 $('ybPay').addEventListener('click',()=>{if(document.body.dataset.tab!=='pay')setTab('pay');requestAnimationFrame(()=>go(document.querySelector('section.out')));});

@@ -315,7 +315,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.25-23 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.25-24 판</span></p>
   <p class="sub hd1"><b>참고용</b> · 실제 금액은 회사 명세서를 보세요</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div class="ybrow"><div class="ybinfo" id="ybInfo" aria-live="polite"></div><button type="button" id="ybPay" aria-label="이번 달 급여 예상, 누르면 내역으로 이동"><small>급여 예상 ▾</small><b id="ybPayV"></b></button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
@@ -456,7 +456,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <div id="cmPdf" hidden><p class="note">회사에서 받은 <b>급여 명세서 PDF</b>(PAY_…) 또는 <b>상여 명세서 PDF</b>(BNS_…)를 고르세요. 파일은 이 폰 안에서만 읽고 어디에도 보내지 않습니다. 사진·캡처는 안 됩니다. 급여 명세서는 그 달로 넘어가서 항목별로 맞춰 봅니다.</p>
   <label class="ghost cmfile">PDF 파일 고르기<input type="file" id="cmFile" accept="application/pdf,.pdf" hidden></label><p class="note" id="cmPdfMsg"></p></div>
   <div id="cmOut"></div>
-  <div class="row2" id="cmClrW" style="margin-top:8px" hidden><button type="button" class="ghost" id="cmClr">이 달 대조 지우기</button></div>
+  <div class="row2" id="cmClrW" style="margin-top:8px" hidden><button type="button" class="ghost" id="cmClr">대조 지우기</button></div>
   </details>
 </section>
 </main>
@@ -550,7 +550,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>기타 수당</b> (다른 회사 내용 · 참고용): 반 쉬프트처럼 버튼에 없는 수당은 그 달 달력 아래 "이 달 수당"의 "기타 수당" 칸에 명세서 금액(원)을 넣으면 그 달 급여에 더해집니다.</li>
 <li><b>상여 매월 지급</b> (다른 회사 내용 · 참고용): 상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사는 설정에서 "상여 매월 지급"을 켭니다. 그 달 월기본급의 50%가 급여 합계에 "상여금"으로 들어가고, 무급 있는 달 감액과 입사 6개월 규칙은 같습니다. 1년 금액은 두 달마다 받는 것과 같습니다.</li>
 <li><b>입사 전 날짜</b>: 입사 연월과 입사일을 넣으면 그 전 날짜는 흐리게 "입사 전"으로만 보이고 계산에서 빠집니다("견습"만 찍을 수 있음). 입사 달은 입사일부터 일한 날만 기본급에 들어가고, 만근이 아니라 무사고 포상금은 없습니다.</li>
-<li><b>명세서와 대조</b>: 급여 탭 "명세서와 대조"를 펼칩니다. ① <b>직접 입력</b>: 보고 있는 달 명세서의 급여총액만 넣어도 차이와 짐작되는 원인(시급×0.5h = 오전·오후 바뀐 날 등)이 나오고, 근무내역 일수까지 넣으면 어느 줄이 다른지와 달력 고칠 곳을 짚어 줍니다. "청원+유급+절유급" 칸에는 명세서의 청원일수, 유급/유결, 절유급일을 모두 더해서 넣습니다. 넣은 값은 대조 결과 맨 아래 "이 달 대조 지우기"로 지웁니다(달력은 그대로). ② <b>PDF 읽기</b>: 회사 급여 명세서 PDF(PAY_…)를 고르면 그 달로 넘어가 일수·항목별 금액을 계산기와 나란히 보여 주고, 상여 명세서 PDF(BNS_…)는 상여총액을 바로 맞춰 봅니다. 파일은 폰 안에서만 읽고 보내지 않으며, 처음 한 번은 읽기 도구를 인터넷에서 받습니다. 사진·캡처는 안 됩니다.</li>
+<li><b>명세서와 대조</b>: 급여 탭 "명세서와 대조"를 펼칩니다. ① <b>직접 입력</b>: 보고 있는 달 명세서의 급여총액만 넣어도 차이와 짐작되는 원인(시급×0.5h = 오전·오후 바뀐 날 등)이 나오고, 근무내역 일수까지 넣으면 어느 줄이 다른지와 달력 고칠 곳을 짚어 줍니다. "청원+유급+절유급" 칸에는 명세서의 청원일수, 유급/유결, 절유급일을 모두 더해서 넣습니다. 대조 결과는 급여·상여 모두 맨 아래 "대조 지우기"로 지웁니다(달력은 그대로). ② <b>PDF 읽기</b>: 회사 급여 명세서 PDF(PAY_…)를 고르면 그 달로 넘어가 일수·항목별 금액을 계산기와 나란히 보여 주고, 상여 명세서 PDF(BNS_…)는 상여총액을 바로 맞춰 봅니다. 파일은 폰 안에서만 읽고 보내지 않으며, 처음 한 번은 읽기 도구를 인터넷에서 받습니다. 사진·캡처는 안 됩니다.</li>
 <li><b>명세서와 맞춰 봤음</b>: 고칠 게 없어 달력에 아무것도 안 칠했는데 명세서와 맞은 달은, 달력 아래 "이 달은 명세서와 맞춰 봤음"을 체크하면 그 달에도 ●이 붙습니다. 계산은 바뀌지 않습니다.</li>
 <li><b>연도별 인상률 칸</b>: 아직 오지 않은 해(올해 다음 해부터)의 인상률·실제 반영 달 칸은 숨겨 두었다가 그 해가 되면 나타납니다.</li>
 <li><b>보는 달 고정 줄</b>: 맨 위 탭 바로 아래에 지금 보는 연·월이 늘 붙어 있습니다(급여·비교·소급분 탭). 그 아래 줄에는 왼쪽부터 입사 연월 · 그 달 호봉 · 시급(인상이 늦게 반영된 달은 "인상 전" 표시), 그 달 <b>급여 예상</b>이 나옵니다. 급여 예상을 누르면 내역으로 갑니다. « » 는 한 해씩, ‹ › 는 한 달씩 옮기고, 가운데 "○년 ○월"을 누르면 작은 달 고르기 칸(연도 ‹ › + 1~12월)이 열립니다. 입력한 달에는 ●이 붙습니다.</li>
@@ -1156,7 +1156,9 @@ function slipParse(items){
   const tm=title.match(/(\d{4})년(\d{1,2})월(급여|상여)/);const v=k=>{let key=k in P?k:Object.keys(P).filter(q=>q.endsWith(k)).sort((a,b)=>a.length-b.length)[0];return key!=null?+String(P[key]).replace(/,/g,''):null;};
   return {kind:tm?tm[3]:null,y:tm?+tm[1]:null,m:tm?+tm[2]:null,P,v};}
 
-let cmKey='',cmMode='hand';
+let cmKey='',cmMode='hand',cmBon=false;
+// 지우기 버튼: 저장된 대조가 있거나 상여 대조 결과가 떠 있으면 보임
+function cmClrSync(){const sl=(st.m[mk()]||{}).slip||{};$('cmClrW').hidden=!Object.keys(sl).length&&!(cmBon&&cmMode==='pdf');}
 const CMF=[['am','정상오전'],['pm','정상오후'],['la','연차사용'],['yu','청원+유급+절유급'],['hda','휴일오전'],['hdp','휴일오후'],['jda','전일오전'],['jdp','전일오후'],['sim','심야일수'],['juhu','주휴발생']];
 const CMI=[['기본급',['기본급','유급 병가','절 유급']],['기본급초과',['기본급초과']],['주휴수당',['주휴수당']],['연장수당',['연장수당']],['야간오전',['야간수당 (오전)']],['야간오후',['야간수당 (오후)']],['절수당',['절수당','절날 근무']],['휴일근로',['휴일근무','전일근무','휴일근로']],['심야수당',['심야수당']],['SHFT근무',['쉬프트']],['무사고',['무사고']],['명절수당',['명절수당']],['교육수당',['교육수당']],['연차수당',['연차수당']],['견실습비',['견습수당']]];
 function cmFix(k,d){const n=Math.abs(d),more=d>0;const A={am:more?`달력에 오전이 ${n}일 적습니다. 그날을 "오전"으로`:`달력에 오전이 ${n}일 많습니다`,pm:more?`달력에 오후가 ${n}일 적습니다`:`달력에 오후가 ${n}일 많습니다`,la:more?`연차 쓴 날 ${n}일을 "연차"로 칠하세요`:`연차로 칠한 날이 ${n}일 많습니다`,yu:more?`${n}일이 빠졌습니다. 청원·유급이면 "유급", 절유급이면 그 절에 "강집"을 칠하세요`:`유급·절유급으로 칠한 날이 ${n}일 많습니다`,hda:more?`주휴일에 오전 근무 ${n}일을 칠하세요`:`주휴일 오전 근무가 ${n}일 많습니다`,hdp:more?`주휴일에 오후 근무 ${n}일을 칠하세요`:`주휴일 오후 근무가 ${n}일 많습니다`,jda:more?`휴무일에 오전 근무 ${n}일을 칠하세요`:`휴무일 오전 근무가 ${n}일 많습니다`,jdp:more?`휴무일에 오후 근무 ${n}일을 칠하세요`:`휴무일 오후 근무가 ${n}일 많습니다`,sim:more?`심야 ${n}일을 "심야"로 찍으세요`:`심야가 ${n}일 많습니다`,juhu:more?`주휴가 ${n}주 적게 잡혔습니다. 앞 엿새에 무급이 잘못 들어갔는지 보세요`:`주휴가 ${n}주 많게 잡혔습니다. 무급·결근 날이 빠졌는지 보세요`};return A[k]||'';}
@@ -1165,8 +1167,8 @@ function cmHints(d,W){const K=[[0.5,'오전 하루가 오후로 바뀐 날(맞�
   for(const [a,t] of [[210000,'무사고 포상금(만근 여부)'],[300000,'설 명절수당'],[350000,'추석 명절수당']])if(Math.abs(Math.abs(d)-a)<=1)o.push(`${fmt(a)}원 = ${t}`);
   if(!o.length)o.push('흔한 경우와 딱 맞지 않습니다. 교육·연차·견습·기타 수당 금액 칸, 전달 이월 금액, 아래 일수를 확인하세요');return o;}
 function renderCmp(c,rp,Sp){const key=mk(),sl=(st.m[key]||{}).slip||{};
-  $('cmClrW').hidden=!Object.keys(sl).length;
-  if(key!==cmKey){cmKey=key;$('cmPdfMsg').textContent='';document.querySelectorAll('#cmHand [data-k]').forEach(i=>{i.value=sl[i.dataset.k]??'';});}
+  if(key!==cmKey){cmKey=key;$('cmPdfMsg').textContent='';cmBon=false;document.querySelectorAll('#cmHand [data-k]').forEach(i=>{i.value=sl[i.dataset.k]??'';});}
+  cmClrSync();
   const out=$('cmOut');if(!(sl.tot>0)){out.innerHTML='';$('cmSum').textContent='급여총액만 넣거나 명세서 PDF를 골라 계산기와 비교';return;}
   const d=sl.tot-rp.pay,W=Sp.wage;let h=`<p class="cmhd">명세서 <b>${fmt(sl.tot)}원</b> · 계산기 <b>${fmt(rp.pay)}원</b><br>`+(Math.abs(d)<=1?`<span class="cmok">✓ 원 단위까지 같습니다</span>`:`차이 <b style="color:var(--red)">${d>0?'+':'−'}${fmt(Math.abs(d))}원</b> <small>(명세서가 ${d>0?'많음':'적음'})</small>`)+'</p>';
   $('cmSum').innerHTML=Math.abs(d)<=1?'<span style="color:var(--teal)">✓ 명세서와 같음</span>':`차이 ${d>0?'+':'−'}${fmt(Math.abs(d))}원`;
@@ -1179,14 +1181,14 @@ function renderCmp(c,rp,Sp){const key=mk(),sl=(st.m[key]||{}).slip||{};
   if(Math.abs(d)<=1&&!monR().ok)h+=`<div class="row2"><button type="button" class="ghost" id="cmOkB">"명세서와 맞춰 봤음" 체크하기</button></div>`;
   out.innerHTML=h;const ob=$('cmOkB');if(ob)ob.onclick=()=>{mon().ok=true;save();render();};}
 document.querySelectorAll('#cmHand [data-k]').forEach(i=>i.addEventListener('input',()=>{const m=mon(),sl=m.slip||(m.slip={});const v=i.value.trim();if(v==='')delete sl[i.dataset.k];else sl[i.dataset.k]=+v;if(sl.src==='pdf'&&i.dataset.k==='tot')delete sl.items;if(!Object.keys(sl).filter(k=>k!=='src').length)delete m.slip;save();renderOut();}));
-$('cmClr').addEventListener('click',()=>{delete mon().slip;cmKey='';save();render();toast(`${M+1}월 대조 내용을 지웠습니다. 달력은 그대로입니다`);$('cmpBox').scrollIntoView({block:'nearest'});});
-$('cmSeg').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b)return;cmMode=b.dataset.cm;$('cmSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('cmHand').hidden=cmMode!=='hand';$('cmPdf').hidden=cmMode!=='pdf';});
+$('cmClr').addEventListener('click',()=>{if(monR().slip){delete mon().slip;save();}cmKey='';render();toast('대조 내용을 지웠습니다. 달력은 그대로입니다');$('cmpBox').scrollIntoView({block:'nearest'});});
+$('cmSeg').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b)return;cmMode=b.dataset.cm;$('cmSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('cmHand').hidden=cmMode!=='hand';$('cmPdf').hidden=cmMode!=='pdf';cmClrSync();});
 function cmLib(){return new Promise((ok,no)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(pdfjsLib);}catch(e){no(e)}};s.onerror=()=>no(new Error('load'));document.head.appendChild(s);});}
-$('cmFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const msg=$('cmPdfMsg');msg.textContent='읽는 중…';
+$('cmFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const msg=$('cmPdfMsg');msg.textContent='읽는 중…';cmBon=false;cmClrSync();
   try{const lib=await cmLib();const doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;const pg=await doc.getPage(1);const tc=await pg.getTextContent();const r=slipParse(tc.items);
     if(!r.kind){msg.textContent='명세서 제목(○년 ○월 급여·상여 명세서)을 찾지 못했습니다. 회사 명세서 PDF가 맞는지 확인하세요. 사진·캡처는 읽을 수 없습니다.';return;}
     if(r.kind==='상여'){let py=r.y,pm=r.m;if(pm>11){pm=0;py++;}const sy=Y,sm=M;Y=py;M=pm;const calcB=Math.round(bonusFor(py,pm,true));Y=sy;M=sm;const tb=r.v('상여총액')??r.v('상여금');const b1=r.v('월기본급1'),b2=r.v('월기본급2');const dd=(tb||0)-calcB;
-      msg.innerHTML=`<b>${r.y}년 ${r.m}월 상여 명세서</b> (${pm+1}월 말 지급, ${r.m===1?12:r.m-1}~${r.m}월분)<br>명세서 상여총액 <b>${fmt(tb||0)}원</b> · 계산기 <b>${fmt(calcB)}원</b><br>`+(Math.abs(dd)<=1?'<span style="color:var(--teal);font-weight:700">✓ 원 단위까지 같습니다</span>':`차이 <b style="color:var(--red)">${dd>0?'+':'−'}${fmt(Math.abs(dd))}원</b>`)+(b1!=null?`<br><small>명세서 월기본급 ${fmt(b1)} + ${fmt(b2||0)} ÷ 2</small>`:'');return;}
+      msg.innerHTML=`<b>${r.y}년 ${r.m}월 상여 명세서</b> (${pm+1}월 말 지급, ${r.m===1?12:r.m-1}~${r.m}월분)<br>명세서 상여총액 <b>${fmt(tb||0)}원</b> · 계산기 <b>${fmt(calcB)}원</b><br>`+(Math.abs(dd)<=1?'<span style="color:var(--teal);font-weight:700">✓ 원 단위까지 같습니다</span>':`차이 <b style="color:var(--red)">${dd>0?'+':'−'}${fmt(Math.abs(dd))}원</b>`)+(b1!=null?`<br><small>명세서 월기본급 ${fmt(b1)} + ${fmt(b2||0)} ÷ 2</small>`:'');cmBon=true;cmClrSync();return;}
     const items={};for(const [n] of CMI){const v=r.v(n);if(v!=null)items[n]=v;}
     const sl={src:'pdf',tot:r.v('급여총액'),am:r.v('정상오전'),pm:r.v('정상오후'),la:r.v('연차사용'),yu:(r.v('청원일수')||0)+(r.v('유급/유결')||0)+(r.v('절유급일')||0),hda:r.v('휴일오전'),hdp:r.v('휴일오후'),jda:r.v('전일오전'),jdp:r.v('전일오후'),sim:r.v('심야일수'),juhu:r.v('주휴발생'),wage:r.v('시급'),items};for(const k in sl)if(sl[k]==null)delete sl[k];
     if(!(sl.tot>0)){msg.textContent='급여총액을 찾지 못했습니다. 직접 입력으로 넣어 주세요.';return;}

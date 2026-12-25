@@ -315,7 +315,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.25-21 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.25-22 판</span></p>
   <p class="sub hd1"><b>참고용</b> · 실제 금액은 회사 명세서를 보세요</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div class="ybrow"><div class="ybinfo" id="ybInfo" aria-live="polite"></div><button type="button" id="ybPay" aria-label="이번 달 급여 예상, 누르면 내역으로 이동"><small>급여 예상 ▾</small><b id="ybPayV"></b></button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
@@ -355,7 +355,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <div class="r"><label for="night">야간 시간<small>오전 · 오후. 명세서 "(야간=오전:2h, 오후:3h)"</small></label>
       <select id="night"><option value="23">2h · 3h</option><option value="12">1h · 2h (단협)</option></select></div>
     <label class="chk"><input type="checkbox" id="bm"><span>상여 매월 지급 (기본급의 50%)<small style="display:block;font-weight:400;color:var(--mute);font-size:13px"><b style="color:var(--amber)">다른 회사 내용 · 참고용</b>. 상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사만 켜세요. 1년 금액은 같습니다.</small></span></label>
-    <label class="chk"><input type="checkbox" id="myIn">명절수당도 통상임금에 포함</label>
+    <label class="chk"><input type="checkbox" id="myIn"><span>명절수당도 통상임금에 포함<small style="display:block;font-weight:400;color:var(--mute);font-size:13px"><b>동아·우신 방식에만</b> 적용됩니다(지금·경기 방식은 그대로). 판결 계산대로 보려면 꺼 두세요.</small></span></label>
     <p class="note" style="margin:8px 0 0">연차·교육·견습·기타 수당, 무사고, 병가 시급처럼 <b>그 달만</b> 들어가는 것은 <b>급여</b> 탭 달력 아래 "이 달 수당"에 있습니다.</p>
   </div>
   <div class="qres"><div><p>이번 달 예상 급여 (세전)</p><b id="qPay">-</b></div><div><p>내 소급분 합계 <span id="qMeth"></span></p><b id="qSg">-</b></div></div>
@@ -475,7 +475,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <div class="bars" id="yBars"></div>
   <p class="note">초록색은 지금 방식보다 더 받는 금액입니다 (빨간색이면 덜 받는 금액).</p><details class="more"><summary>자세히</summary><div>지금 방식 = 급여 + 실제 상여. 다른 방식은 상여가 시급에 녹아 있습니다. 경기 방식 명절수당은 없음.</div></details>
   <h2 style="font-size:19px;margin-top:22px">한 달로 보면</h2>
-  <p class="note">같은 달력으로 계산한 월 금액입니다.</p><details class="more"><summary>자세히</summary><div>상여를 매달 녹인 방식이라 지금 방식에도 상여 월평균을 더했습니다. 명절수당은 지금 방식에만 있는 달에 넣었습니다.</div></details>
+  <p class="note">같은 달력으로 계산한 월 금액입니다.</p><details class="more"><summary>자세히</summary><div>상여를 매달 녹인 방식이라 지금 방식에도 상여 월평균을 더했습니다. 명절수당은 설·추석이 든 달에 지금·동아·우신 방식 모두 똑같이 들어갑니다(경기는 없음). 설정에서 "명절수당도 통상임금에 포함"을 켜면 동아·우신만 따로 주지 않고 시급에 녹입니다.</div></details>
   <p class="note" id="ggWarn2" style="color:var(--teal);font-weight:600;display:none"></p>
   <div class="bars" id="bars"></div>
   <div id="mdetail"></div>
@@ -597,7 +597,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <h3>그 밖에</h3>
 <ul>
 <li><b>결근·무급과 상여</b>: 그 달 기본급이 줄어든 만큼 상여도 줄어듭니다(유급 일수 ÷ 22). 연차·유급·강집은 깎이지 않습니다.</li>
-<li><b>방식별 계산식</b>: 통상비교·소급분 탭 막대 아래에서 지금·동아·우신·경기 방식을 펼치면 항목별 계산식이 나옵니다. 지금 방식은 상여를 월평균으로 더한 금액이라 막대와 같습니다.</li>
+<li><b>방식별 계산식</b>: 통상비교·소급분 탭 막대 아래에서 지금·동아·우신·경기 방식을 펼치면 항목별 계산식이 나옵니다. 지금 방식은 상여를 월평균으로 더한 금액이라 막대와 같습니다. 명절수당은 설·추석이 든 달에 지금·동아·우신 모두 똑같이 들어가고, 설정의 "명절수당도 통상임금에 포함"을 켜면 동아·우신만 65만 원을 12달로 나눠 시급에 녹이고 따로 주지 않습니다.</li>
 <li><b>경기 방식</b>: 비교용. 2026년 경기 호봉표(3.2% 인상 적용 예상표: 2호봉 17,601 · 3호봉 17,751 · 4호봉 17,900 … 13호봉 19,158원)에서 달마다 내 호봉과 같은 호봉 시급을 씁니다. 13호봉 넘으면 13호봉 값. 다른 해는 경기 인상률(2026 3.2% · 2025 8.5% · 2024 7% · 2023 4%)로 호봉표 전체를 거꾸로 추정합니다. 1호봉: 2025 16,911 · 2024 약 15,586 · 2023 약 14,566 · 2022 약 14,006원. 2021년 이전은 확인 안 됨이라 비교하지 않습니다. 2027년 이후는 2026년 값을 씁니다. 무사고 6만 원, 명절수당·심야 없음.</li>
 <li><b>명세서와 다를 때</b>: 이름과 사번을 가린 명세서 사진을 만든 사람에게 보내 주세요.</li>
 <li>자세한 계산 규칙은 이 화면 맨 아래 "계산 규칙과 한계"에 있습니다.</li>

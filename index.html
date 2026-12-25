@@ -85,7 +85,7 @@ body[data-tab=help] .ymbar,body[data-tab=help] .ybp,body[data-tab=help] .ybrow,b
 .tabs .ybp button{min-height:32px;padding:0 4px;font-size:14px;font-weight:600;border-radius:8px;color:var(--ink);border-color:var(--rule);background:var(--bg)}
 .ybpm{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
 .tabs .ybpm button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.ybpm i{font-style:normal;font-size:9px;color:var(--blue);margin-left:1px;vertical-align:super}.ybpm button[aria-pressed="true"] i{color:#fff}.help{max-width:760px}.help h2{margin-top:0}.help h3{font-size:19px;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}.help p,.help li{line-height:1.6}.help ul,.help ol{padding-left:20px;margin:6px 0}.help li{margin:4px 0}.htab{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}.htab th,.htab td{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}.htab th{color:var(--mute);font-weight:600}.htab td:first-child{white-space:nowrap;font-weight:700}.htab small{display:block;font-weight:400;color:var(--mute)}.c-pay{color:var(--blue)}.c-sg{color:var(--amber)}.c-help{color:var(--teal)}
+.ybpm i{font-style:normal;font-size:9px;color:var(--blue);margin-left:1px;vertical-align:super}.ybpm button[aria-pressed="true"] i{color:#fff}.help{max-width:760px}.help h2{margin-top:0}.help h3{font-size:19px;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}.help p,.help li{line-height:1.6}.help ul,.help ol{padding-left:20px;margin:6px 0}.help li{margin:4px 0}.htab{width:100%;table-layout:fixed;word-break:keep-all;overflow-wrap:anywhere;border-collapse:collapse;font-size:14.5px;margin:8px 0}.htab th,.htab td{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}.htab th{color:var(--mute);font-weight:600}.htab td:first-child{font-weight:700}.htab th:nth-child(1){width:20%}.htab th:nth-child(2){width:33%}.htab.sgt th:nth-child(1){width:27%}.htab.sgt th:nth-child(2){width:25%}.htab small{display:block;font-weight:400;color:var(--mute)}.c-pay{color:var(--blue)}.c-sg{color:var(--amber)}.c-help{color:var(--teal)}
 body:not([data-tab="pay"]) .t-pay{display:none!important}
 body:not([data-tab="sg"]) .t-sg{display:none!important}
 body:not([data-tab="help"]) .t-help{display:none!important}
@@ -298,7 +298,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.25-8 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.25-10 판</span></p>
   <p class="sub hd1"><b>참고용</b> · 실제 금액은 회사 명세서를 보세요</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div class="ybrow"><div class="ybinfo" id="ybInfo" aria-live="polite"></div><button type="button" id="ybPay" aria-label="이번 달 급여 예상, 누르면 내역으로 이동"><small>급여 예상 ▾</small><b id="ybPayV"></b></button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
@@ -494,7 +494,6 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li>주소: <b>ggoman77.github.io/bus</b></li>
 <li><b>크롬이나 삼성 인터넷에서 여세요.</b> 카톡 안에서 열면 입력한 내용이 지워질 수 있습니다. 오른쪽 아래 ⋮ → "다른 브라우저로 열기".</li>
 <li>크롬 ⋮ → "홈 화면에 추가"를 하면 앱처럼 바로 열립니다.</li>
-<li>제목 아래 "○○○○.○○.○○-○ 판"이 버전입니다. 최신 판과 다르면 주소 끝에 <b>?v=숫자</b>를 붙여 다시 여세요(예: ggoman77.github.io/bus/?v=1220).</li>
 <li>위쪽 탭: <b>설정</b>(입사·쉬는 요일·근무 형태·소송·호봉·시급·인상률·백업), <b class="c-pay">급여</b>(달력·이 달 수당·이번 달 급여·1년 합계), <b class="c-sg">통상비교·소급분</b>(방식별 연봉 비교가 먼저, 그 아래 판결 소급분), <b class="c-help">설명서</b>(이 화면). 입력은 한 번만 하면 모든 탭이 같이 씁니다.</li>
 </ul>
 
@@ -555,12 +554,12 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 </ul>
 
 <h3>통상임금 소급분</h3>
-<p>두 번째 탭에 있습니다. 기간은 모두 <b>일한 달</b>로 세고 급여는 다음 달 13일에 나옵니다("2025.2 지급분" = 2025.1 근무분).</p>
-<div style="overflow-x:auto"><table class="htab"><thead><tr><th>소송</th><th>일한 달</th><th>참고</th></tr></thead><tbody>
-<tr><td>1차 (처음 참여)</td><td>2020.1~2024.12</td><td>신수 시절 제외, 2021.5부터. 새 법리</td></tr>
-<tr><td>1차 추가 (공백 구간)</td><td>2023.10~2024.12</td><td>2026.10 제기. 옛 법리</td></tr>
+<p><b class="c-sg">통상비교·소급분</b> 탭에 있습니다. 기간은 모두 <b>일한 달</b>로 세고 급여는 다음 달 13일에 나옵니다("2025.2 지급분" = 2025.1 근무분).</p>
+<div style="overflow-x:auto"><table class="htab sgt"><thead><tr><th>소송</th><th>일한 달</th><th>참고</th></tr></thead><tbody>
+<tr><td>1차 (처음 참여)</td><td>2020.1~<wbr>2024.12</td><td>신수 시절 제외, 2021.5부터. 새 법리</td></tr>
+<tr><td>1차 추가 (공백 구간)</td><td>2023.10~<wbr>2024.12</td><td>2026.10 제기. 옛 법리</td></tr>
 <tr><td>2차</td><td>2025.1~</td><td>기간이 늘면 "2차 소송 끝 달" 바꾸기</td></tr>
-<tr><td>1차 전체 기간</td><td>2020.1~2024.12</td><td>2020.2~2025.1 지급분. 신수 시절까지 넣은 1차 전체. 1차·1차 추가와 겹쳐서 체크하면 그 둘은 풀림(2차와는 같이 체크 가능)</td></tr>
+<tr><td>1차 전체 기간</td><td>2020.1~<wbr>2024.12</td><td>2020.2~<wbr>2025.1 지급분. 신수 시절까지 넣은 1차 전체. 1차·1차 추가와 겹쳐서 체크하면 그 둘은 풀림(2차와는 같이 체크 가능)</td></tr>
 </tbody></table></div>
 <ul>
 <li><b>동아 (176시간)</b>: 통상시급 = (월 기본급 + 그 달 받은 상여) ÷ 176</li>
@@ -581,7 +580,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <h3>그 밖에</h3>
 <ul>
 <li><b>결근·무급과 상여</b>: 그 달 기본급이 줄어든 만큼 상여도 줄어듭니다(유급 일수 ÷ 22). 연차·유급·강집은 깎이지 않습니다.</li>
-<li><b>방식별 계산식</b>: 두 번째 탭 막대 아래에서 지금·동아·우신·경기 방식을 펼치면 항목별 계산식이 나옵니다. 지금 방식은 상여를 월평균으로 더한 금액이라 막대와 같습니다.</li>
+<li><b>방식별 계산식</b>: 통상비교·소급분 탭 막대 아래에서 지금·동아·우신·경기 방식을 펼치면 항목별 계산식이 나옵니다. 지금 방식은 상여를 월평균으로 더한 금액이라 막대와 같습니다.</li>
 <li><b>경기 방식</b>: 비교용. 2026년 경기 호봉표(3.2% 인상 적용 예상표: 2호봉 17,601 · 3호봉 17,751 · 4호봉 17,900 … 13호봉 19,158원)에서 달마다 내 호봉과 같은 호봉 시급을 씁니다. 13호봉 넘으면 13호봉 값. 다른 해는 경기 인상률(2026 3.2% · 2025 8.5% · 2024 7% · 2023 4%)로 호봉표 전체를 거꾸로 추정합니다. 1호봉: 2025 16,911 · 2024 약 15,586 · 2023 약 14,566 · 2022 약 14,006원. 2021년 이전은 확인 안 됨이라 비교하지 않습니다. 2027년 이후는 2026년 값을 씁니다. 무사고 6만 원, 명절수당·심야 없음.</li>
 <li><b>명세서와 다를 때</b>: 이름과 사번을 가린 명세서 사진을 만든 사람에게 보내 주세요.</li>
 <li>자세한 계산 규칙은 이 화면 맨 아래 "계산 규칙과 한계"에 있습니다.</li>

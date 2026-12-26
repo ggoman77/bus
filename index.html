@@ -316,7 +316,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.26-4 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.26-6 판</span></p>
   <p class="sub hd1"><b>참고용</b> · 실제 금액은 회사 명세서를 보세요</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div class="ybrow"><div class="ybinfo" id="ybInfo" aria-live="polite"></div><button type="button" id="ybPay" aria-label="이번 달 급여 예상, 누르면 내역으로 이동"><small>급여 예상 ▾</small><b id="ybPayV"></b></button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
@@ -552,7 +552,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>기타 수당</b> (다른 회사 내용 · 참고용): 반 쉬프트처럼 버튼에 없는 수당은 그 달 달력 아래 "이 달 수당"의 "기타 수당" 칸에 명세서 금액(원)을 넣으면 그 달 급여에 더해집니다.</li>
 <li><b>상여 매월 지급</b> (다른 회사 내용 · 참고용): 상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사는 설정에서 "상여 매월 지급"을 켭니다. 그 달 월기본급의 50%가 급여 합계에 "상여금"으로 들어가고, 무급 있는 달 감액과 입사 6개월 규칙은 같습니다. 1년 금액은 두 달마다 받는 것과 같습니다.</li>
 <li><b>입사 전 날짜</b>: 입사 연월과 입사일을 넣으면 그 전 날짜는 흐리게 "입사 전"으로만 보이고 계산에서 빠집니다("견습"만 찍을 수 있음). 입사 달은 입사일부터 일한 날만 기본급에 들어가고, 만근이 아니라 무사고 포상금은 없습니다.</li>
-<li><b>명세서와 대조</b>: 급여 탭 "명세서와 대조"를 펼칩니다. ① <b>직접 입력</b>: 보고 있는 달 명세서의 급여총액만 넣어도 차이와 짐작되는 원인(시급×0.5h = 오전·오후 바뀐 날 등)이 나오고, 근무내역 일수까지 넣으면 어느 줄이 다른지와 달력 고칠 곳을 짚어 줍니다. "청원+유급+절유급" 칸에는 명세서의 청원일수, 유급/유결, 절유급일을 모두 더해서 넣습니다. 대조 결과는 급여·상여 모두 맨 아래 "대조 지우기"로 지웁니다(달력은 그대로). ② <b>PDF 읽기</b>: 회사 급여 명세서 PDF(PAY_…)를 고르면 그 달로 넘어가 일수·항목별 금액을 계산기와 나란히 보여 주고, 상여 명세서 PDF(BNS_…)는 상여총액을 바로 맞춰 봅니다. 계산기와 다른 달은 <b>"이 명세서로 달력 채우기"</b>가 나옵니다. 누르면 오전·오후·연차·유급·절유급·심야·추가근무 일수와 교육·연차·견습·이월 금액이 명세서대로 들어갑니다. 명세서에는 며칠인지가 적혀 있지 않아 <b>날짜는 어림</b>이니, 아는 날짜는 달력에서 고치세요. 이미 입력한 달은 지우기 전에 한 번 더 묻고, "되돌리기"로 취소됩니다. 파일은 폰 안에서만 읽고 보내지 않으며, 처음 한 번은 읽기 도구를 인터넷에서 받습니다. 사진·캡처는 안 됩니다.</li>
+<li><b>명세서와 대조</b>: 급여 탭 "명세서와 대조"를 펼칩니다. ① <b>직접 입력</b>: 보고 있는 달 명세서의 급여총액만 넣어도 차이와 짐작되는 원인(시급×0.5h = 오전·오후 바뀐 날 등)이 나오고, 근무내역 일수까지 넣으면 어느 줄이 다른지와 달력 고칠 곳을 짚어 줍니다. "청원+유급+절유급" 칸에는 명세서의 청원일수, 유급/유결, 절유급일을 모두 더해서 넣습니다. 대조 결과는 급여·상여 모두 맨 아래 "대조 지우기"로 지웁니다(달력은 그대로). ② <b>PDF 읽기</b>: 회사 급여 명세서 PDF(PAY_…)를 고르면 그 달로 넘어가 일수·항목별 금액을 계산기와 나란히 보여 주고, 상여 명세서 PDF(BNS_…)는 상여총액을 바로 맞춰 봅니다. 계산기와 다른 달은 <b>"이 명세서로 달력 채우기"</b>가 나옵니다. 누르면 오전·오후·연차·유급·절유급·심야·추가근무 일수와 교육·연차·견습·이월 금액이 명세서대로 들어갑니다. 추가근무는 오전·오후가 이어지게 휴무일이면 바로 앞 근무 주, 주휴일이면 바로 뒤 근무 주에 맞춘 날에 넣고, 심야는 오후 근무하는 금요일에 먼저 넣습니다. 명세서의 오전·오후 일수가 근무 순서와 1~2일 어긋나면 <b>강집을 잡고 쉬는 날 대체로 나간 것</b>으로 보고 "강집"과 "대체"로 넣습니다. 같은 오전(오후)끼리 맞바꾼 대체는 일수가 그대로라 명세서로는 알 수 없습니다(금액은 같음). 그래도 명세서에는 며칠인지가 적혀 있지 않아 <b>날짜는 어림</b>이니, 아는 날짜는 달력에서 고치세요. 이미 입력한 달은 지우기 전에 한 번 더 묻고, "되돌리기"로 취소됩니다. 파일은 폰 안에서만 읽고 보내지 않으며, 처음 한 번은 읽기 도구를 인터넷에서 받습니다. 사진·캡처는 안 됩니다.</li>
 <li><b>명세서와 맞춰 봤음</b>: 고칠 게 없어 달력에 아무것도 안 칠했는데 명세서와 맞은 달은, 달력 아래 "이 달은 명세서와 맞춰 봤음"을 체크하면 그 달에도 ●이 붙습니다. 계산은 바뀌지 않습니다.</li>
 <li><b>연도별 인상률 칸</b>: 아직 오지 않은 해(올해 다음 해부터)의 인상률·실제 반영 달 칸은 숨겨 두었다가 그 해가 되면 나타납니다.</li>
 <li><b>보는 달 고정 줄</b>: 맨 위 탭 바로 아래에 지금 보는 연·월이 늘 붙어 있습니다(급여·비교·소급분 탭). 그 아래 줄에는 왼쪽부터 입사 연월 · 그 달 호봉 · 시급(인상이 늦게 반영된 달은 "인상 전" 표시), 그 달 <b>급여 예상</b>이 나옵니다. 급여 예상을 누르면 내역으로 갑니다. « » 는 한 해씩, ‹ › 는 한 달씩 옮기고, 가운데 "○년 ○월"을 누르면 작은 달 고르기 칸(연도 ‹ › + 1~12월)이 열립니다. 입력한 달에는 ●이 붙습니다.</li>
@@ -1218,27 +1218,35 @@ function pdfFill(){
     let a=free.filter(d=>auto[d]==='am').length;const x=Math.min(lv.length,Math.max(0,a-am));
     for(let i=0;i<lv.length;i++){let t=i<x?'am':'pm',d=pick(t);if(d==null)d=pick(flip(t));if(d==null)return null;if(isHol(d)&&lv[i]==='off')return null;put(d,{s:lv[i]});cut(d);}
     a=free.filter(d=>auto[d]==='am').length;const sa=Math.min(subs,Math.max(0,am-a));let f=am-a-sa;const fl=Math.abs(f);
+    // 오전·오후가 1~2일 어긋나면 "강집 잡고 쉬는 날 대체"로 봄 (3일 이상이면 근무 순서가 다른 것으로 보고 근무일을 바꿈)
+    const sw=[],room=[...RD,...JD].filter(d=>!isHol(d)).length-jd-q('hda')-q('hdp')-subs-shn;
+    if(fl&&fl<=2&&room>=fl)while(f){const d=pick(f>0?'pm':'am');if(d==null||isHol(d))break;put(d,{s:'off'});cut(d);sw.push(f>0?'am':'pm');f+=f>0?-1:1;}
     while(f){const d=pick(f>0?'pm':'am');if(d==null)return null;put(d,{s:f>0?'am':'pm'});f+=f>0?-1:1;}
     const rh=RD.filter(isHol),rn=RD.filter(d=>!isHol(d)),jj=[...JD.filter(d=>!isHol(d)),...JD.filter(isHol)];
-    for(const s of [...Array(q('hda')).fill('am'),...Array(q('hdp')).fill('pm')]){const d=jj.shift();if(d==null)return null;put(d,{s});}
-    let i=0;for(const s of [...Array(q('jda')).fill('am'),...Array(q('jdp')).fill('pm')]){const d=(i++<o.jh?rh:rn).shift();if(d==null)return null;put(d,{s});}
-    const sb=[];for(i=0;i<subs;i++){const d=i<o.sh?rh.shift():(rn.shift()??jj.shift());if(d==null)return null;put(d,{s:i<sa?'am':'pm',sub:true});sb.push(d);}
+    // 심야는 오후 근무일 중 금요일 먼저 (금요일이 쉬는 날이면 토요일)
+    // 추가근무 오전·오후: 휴무일은 바로 앞 근무 주, 주휴일은 바로 뒤 근무 주를 따라감 (2026.11~12 실제 날짜 4번 모두 일치)
+    const side=(d,v)=>{for(let x=d+v;x>=1&&x<=n;x+=v)if(auto[x])return auto[x];return null;},fit=d=>{const v=dtype(d)==='rest'?-1:1,z=side(d,v);if(z)return z;const w=side(d,-v);return w?flip(w):null;};
+    const grab=(L,t)=>{const k=L.findIndex(d=>fit(d)===t);return L.splice(k<0?0:k,1)[0];},grab2=(t,...A)=>{for(const L of A)if(L.some(d=>fit(d)===t))return grab(L,t);for(const L of A)if(L.length)return grab(L,t);};
+    for(const s of [...Array(q('hda')).fill('am'),...Array(q('hdp')).fill('pm')]){const d=grab(jj,s);if(d==null)return null;put(d,{s});}
+    let i=0;for(const s of [...Array(q('jda')).fill('am'),...Array(q('jdp')).fill('pm')]){const d=grab(i++<o.jh?rh:rn,s);if(d==null)return null;put(d,{s});}
+    const sb=[];for(i=0;i<subs;i++){const s=i<sa?'am':'pm',d=i<o.sh?grab(rh,s):grab2(s,rn,jj);if(d==null)return null;put(d,{s,sub:true});sb.push(d);}
+    for(const s of sw){const j2=jj.filter(d=>!isHol(d)),d=grab2(s,rn,j2);if(d==null)return null;const k=jj.indexOf(d);if(k>=0)jj.splice(k,1);put(d,{s,sub:true});sb.push(d);}
     for(i=0;i<shn;i++){const d=rn.shift()??jj.shift()??rh.shift();if(d==null)return null;put(d,{s:'sh'});}
-    const wk=[...free,...sb],ty=d=>(D[d]&&D[d].s)||auto[d],nd=wk.filter(d=>ty(d)==='pm').concat(wk.filter(d=>ty(d)==='am'));if(q('sim')>nd.length)return null;
-    for(i=0;i<q('sim');i++)put(nd[Math.floor(i*nd.length/q('sim'))],{sim:true});
-    return {D,fl};};
+    const wk=[...free,...sb],ty=d=>(D[d]&&D[d].s)||auto[d],wp=d=>[6,5,4,3,2,0,1][new Date(Y,M,d).getDay()],nd=wk.sort((x,y)=>((ty(x)!=='pm')-(ty(y)!=='pm'))||wp(x)-wp(y)||x-y);if(q('sim')>nd.length)return null;
+    for(i=0;i<q('sim');i++)put(nd[i],{sim:true});
+    return {D,fl,sw:sw.length};};
   const first0=m.first,fs0=m.firstSet,f0=startShift(Y,M);let best=null;
   const hw=WD.filter(isHol).length,rhn=RD.filter(isHol).length,gs=sl.jy!=null?[Math.min(sl.jy,yu)]:Array.from({length:Math.min(yu,hw)+1},(_,i)=>i);
   for(const alt of chain?[false]:[false,true])for(const kind of K?['off','mu','bg']:['off'])for(const g of gs)for(let hl=0;hl<=Math.min(la+yu-g,hw);hl++)for(let jh=0;jh<=Math.min(jd,rhn);jh++)for(let sh=0;sh<=Math.min(subs,rhn-jh);sh++)for(let nm=kind==='off'?0:K;nm>=(kind==='off'?0:1);nm--)for(let va=0;va<(kind==='mu'?10:1);va++){if(best&&best.v[0]===0&&best.v[1]===0&&best.v[2]===0&&!best.v[3])break;
     m.first=first0;m.firstSet=fs0;delete m.carryAmt;const b=build({alt,f0,kind,g,hl,jh,sh,nm,va});if(!b)continue;m.d=b.D;let c=counts(),rp=calc('now',c,readSet(true));
     if(it['휴일근로']!=null){const r=it['휴일근로']-rp.L.filter(l=>/^(휴일|전일)근무/.test(l[0])).reduce((a,l)=>a+l[1],0);if(r>1){m.carryAmt=r;c=counts();rp=calc('now',c,readSet(true));}}
     const cv={am:c.am,pm:c.pm,la:c.la,yu:c.yu,hda:c.hdam,hdp:c.hdpm,jda:c.jdam,jdp:c.jdpm,sim:c.sim,juhu:c.juhu};let bad=0;for(const k in cv)if(sl[k]!=null)bad+=Math.abs(sl[k]-cv[k]);
-    const df=Math.abs(sl.tot-rp.pay),v=[bad,df<=1?0:df,b.fl,alt?1:0];if(!best||(()=>{for(let i=0;i<4;i++)if(v[i]!==best.v[i])return v[i]<best.v[i];return false;})())best={v,D:b.D,first:m.first,fs:m.firstSet,carry:m.carryAmt,kind,nm,d:sl.tot-rp.pay};}
+    const df=Math.abs(sl.tot-rp.pay),v=[bad,df<=1?0:df,b.fl,alt?1:0];if(!best||(()=>{for(let i=0;i<4;i++)if(v[i]!==best.v[i])return v[i]<best.v[i];return false;})())best={v,D:b.D,first:m.first,fs:m.firstSet,carry:m.carryAmt,kind,nm,sw:b.sw,fl:b.fl,d:sl.tot-rp.pay};}
   if(!best)return null;
   m.d=best.D;m.first=best.first;if(best.fs)m.firstSet=true;else delete m.firstSet;if(best.carry)m.carryAmt=best.carry;else delete m.carryAmt;m.est=true;
   if(later&&startShift(nk[0],nk[1])!==ns0){const k=`${nk[0]}-${pad(nk[1]+1)}`,x=st.m[k]||(st.m[k]={first:'am',d:{},hol:{}});x.first=ns0;x.firstSet=true;}
   if(best.carry)moved.push('이월');
-  return {d:best.d,bad:best.v[0],K,nm:best.nm,kind:best.kind,moved};}
+  return {d:best.d,bad:best.v[0],K,nm:best.nm,kind:best.kind,sw:best.sw,fl:best.fl,moved};}
 const PFK={off:'강집',mu:'무급',bg:'유급병가'};
 $('cmOut').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;
   if(b.dataset.pf==='no'){render();return;}
@@ -1247,7 +1255,7 @@ $('cmOut').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if
   if(!r){st=JSON.parse(keep);render();toast('명세서 일수를 이 달 달력에 맞춰 넣지 못했습니다. 휴무일·주휴일 요일을 확인하세요');return;}
   HT=0;fillSet();syncWage();render();
   if(cmMode!=='pdf')document.querySelector('#cmSeg [data-cm=pdf]').click();
-  $('cmPdfMsg').innerHTML=(Math.abs(r.d)<=1&&!r.bad?'<b style="color:var(--teal)">✓ 달력에 채웠고 총액이 원 단위까지 같습니다.</b>':`<b>달력에 채웠습니다.</b> ${Math.abs(r.d)>1?`아직 <b style="color:var(--red)">${fmt(Math.abs(r.d))}원</b> 다릅니다. `:''}아래 빨간 줄을 확인하세요.`)+'<br>명세서에는 며칠인지가 없어 <b>날짜는 어림</b>입니다.'+(r.K?` 일수가 모자란 ${r.K}일은 ${[r.kind!=='off'?`"${PFK[r.kind]}" ${r.nm}일`:'',r.kind==='off'?`"강집" ${r.K}일`:r.K>r.nm?`"강집" ${r.K-r.nm}일`:''].filter(Boolean).join(', ')}로 넣었으니, 실제가 무급·병가·강집 중 무엇인지 확인하세요.`:'')+(r.moved.length?` 금액 칸에 넣은 것: ${r.moved.map(x=>x==='이월'?'전달 이월':x+'(기타 수당 칸)').join(', ')}.`:'')+' 취소하려면 달력 아래 "되돌리기"를 누르세요.';
+  $('cmPdfMsg').innerHTML=(Math.abs(r.d)<=1&&!r.bad?'<b style="color:var(--teal)">✓ 달력에 채웠고 총액이 원 단위까지 같습니다.</b>':`<b>달력에 채웠습니다.</b> ${Math.abs(r.d)>1?`아직 <b style="color:var(--red)">${fmt(Math.abs(r.d))}원</b> 다릅니다. `:''}아래 빨간 줄을 확인하세요.`)+'<br>명세서에는 며칠인지가 없어 <b>날짜는 어림</b>입니다.'+(r.sw?` 오전·오후가 ${r.sw}일 어긋나 <b>"강집" ${r.sw}일과 "대체" ${r.sw}일</b>로 넣었습니다. 그날만 바꿔 탄 것이면 고치세요.`:r.fl>r.sw?` 오전·오후가 ${r.fl}일 어긋나 근무일의 오전·오후를 바꿨습니다. 이 달 오전·오후 순서가 맞는지 확인하세요.`:'')+(r.K?` 일수가 모자란 ${r.K}일은 ${[r.kind!=='off'?`"${PFK[r.kind]}" ${r.nm}일`:'',r.kind==='off'?`"강집" ${r.K}일`:r.K>r.nm?`"강집" ${r.K-r.nm}일`:''].filter(Boolean).join(', ')}로 넣었으니, 실제가 무급·병가·강집 중 무엇인지 확인하세요.`:'')+(r.moved.length?` 금액 칸에 넣은 것: ${r.moved.map(x=>x==='이월'?'전달 이월':x+'(기타 수당 칸)').join(', ')}.`:'')+' 취소하려면 달력 아래 "되돌리기"를 누르세요.';
   toast('명세서대로 달력을 채웠습니다');$('cmpBox').scrollIntoView({block:'nearest'});});
 $('estOff').addEventListener('click',()=>{delete mon().est;save();render();});
 document.querySelectorAll('#cmHand [data-k]').forEach(i=>i.addEventListener('input',()=>{const m=mon(),sl=m.slip||(m.slip={});const v=i.value.trim();if(v==='')delete sl[i.dataset.k];else sl[i.dataset.k]=+v;if(sl.src==='pdf'&&i.dataset.k==='tot')delete sl.items;if(!Object.keys(sl).filter(k=>k!=='src').length)delete m.slip;save();renderOut();}));

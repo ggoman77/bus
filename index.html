@@ -303,6 +303,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .cmpb .cmg{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin:0}.cmpb .cmg label{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:4px;margin:0;font-size:13.5px;line-height:1.15;word-break:keep-all}.cmpb .cmg .cmt{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:14.5px}
 .cmpb .cmg input{min-height:36px;height:36px;margin:0;padding:2px 6px;width:100%;text-align:center;font-size:16px}.cmpb .cmg .cmt input{text-align:left;padding:2px 10px}.cmpb #cmClr{min-height:40px}#cmpBox{scroll-margin-top:calc(var(--tabh,170px) + 8px)}
 .cmsum{display:block;font-size:14px;color:var(--mute);font-weight:500;margin-top:2px}.cmfile{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--blue);border-radius:10px;color:var(--blue);font-weight:700;cursor:pointer}
+.pfb{display:block;width:100%;min-height:48px;font:inherit;font-size:16px;font-weight:700;color:var(--blue);background:none;border:2px solid var(--blue);border-radius:10px;cursor:pointer}#pfBox{margin-top:12px}.estn{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px;margin:8px 0 0;color:var(--mute)}.estn button{flex:none}
 #cmOut table{width:100%;margin-top:8px}#cmOut td{padding:5px 4px;border-bottom:1px solid var(--rule);font-size:14.5px}#cmOut td.n{text-align:right;white-space:nowrap}#cmOut tr.bad td{color:var(--red);font-weight:700}#cmOut .cmhd{font-size:16px;margin:10px 0 4px}#cmOut .cmok{color:var(--teal);font-weight:700}#cmOut .cmhint{margin:6px 0 0;padding-left:18px}#cmOut .cmhint li{margin:3px 0;font-size:14.5px}
 .mpm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .mpm button{min-height:40px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);font-size:15px;color:inherit}
@@ -315,7 +316,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body data-tab="pay">
 <header class="band" style="padding-bottom:0">
   <h1>달력형 서울버스 급여 계산기</h1>
-  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.26-3 판</span></p>
+  <p class="sub">서울 시내버스 급여와 통상임금 소급분을 달력으로 계산합니다. <span style="white-space:nowrap;font-size:.85em;opacity:.8">· 2026.12.26-4 판</span></p>
   <p class="sub hd1"><b>참고용</b> · 실제 금액은 회사 명세서를 보세요</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="화면 고르기"><button type="button" role="tab" data-tab="set" aria-selected="false">설정</button><button type="button" role="tab" data-tab="pay" aria-selected="true">급여</button><button type="button" role="tab" data-tab="sg" aria-selected="false">통상비교·소급분</button><button type="button" role="tab" data-tab="help" aria-selected="false">설명서</button><div class="ymbar" role="group" aria-label="보는 달 바꾸기"><button type="button" data-yb="-12" aria-label="이전 해">«</button><button type="button" data-yb="-1" aria-label="이전 달">‹</button><button type="button" id="ybBtn" class="ybb" aria-expanded="false" aria-controls="ybPanel"></button><button type="button" data-yb="1" aria-label="다음 달">›</button><button type="button" data-yb="12" aria-label="다음 해">»</button></div><div class="ybrow"><div class="ybinfo" id="ybInfo" aria-live="polite"></div><button type="button" id="ybPay" aria-label="이번 달 급여 예상, 누르면 내역으로 이동"><small>급여 예상 ▾</small><b id="ybPayV"></b></button></div><div id="ybPanel" class="ybp" hidden><div class="ybpy"><button type="button" data-py="-1" aria-label="이전 해">‹</button><b id="ybpY"></b><button type="button" data-py="1" aria-label="다음 해">›</button></div><div class="ybpm" id="ybpM"></div></div></nav>
@@ -416,6 +417,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <div class="legend">
     <span><i class="lg" style="background:var(--rest)"></i>쉬는 날</span><span><i class="lg" style="box-shadow:inset 0 0 0 2px var(--amber)"></i>추가</span><span><i class="lg" style="box-shadow:inset 0 0 0 2px var(--blue)"></i>대체</span><span><b style="color:var(--red)">빨강</b>절</span><span><i class="lgc"></i>심야</span>
   </div>
+  <div class="estn" id="estN" hidden><span>이 달은 <b>명세서 PDF로 채운 달</b>입니다. 일수·금액은 명세서대로이고 <b>날짜는 어림</b>입니다.</span><button type="button" class="ghost" id="estOff">안내 끄기</button></div>
   <details class="ymon logb" id="logBox"><summary id="logSum">📝 이 달 운행 메모</summary><div id="logList"></div></details>
   <div class="row2">
     <label class="chk" style="flex-basis:100%;font-size:15px"><input type="checkbox" id="monOk"><span>이 달은 명세서와 맞춰 봤음 <small style="color:var(--mute)">(고칠 게 없어 입력 안 한 달도 <span style="color:var(--blue)">●</span> 표시)</small></span></label>
@@ -550,7 +552,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li><b>기타 수당</b> (다른 회사 내용 · 참고용): 반 쉬프트처럼 버튼에 없는 수당은 그 달 달력 아래 "이 달 수당"의 "기타 수당" 칸에 명세서 금액(원)을 넣으면 그 달 급여에 더해집니다.</li>
 <li><b>상여 매월 지급</b> (다른 회사 내용 · 참고용): 상여를 두 달마다가 아니라 매달 급여와 같이 주는 회사는 설정에서 "상여 매월 지급"을 켭니다. 그 달 월기본급의 50%가 급여 합계에 "상여금"으로 들어가고, 무급 있는 달 감액과 입사 6개월 규칙은 같습니다. 1년 금액은 두 달마다 받는 것과 같습니다.</li>
 <li><b>입사 전 날짜</b>: 입사 연월과 입사일을 넣으면 그 전 날짜는 흐리게 "입사 전"으로만 보이고 계산에서 빠집니다("견습"만 찍을 수 있음). 입사 달은 입사일부터 일한 날만 기본급에 들어가고, 만근이 아니라 무사고 포상금은 없습니다.</li>
-<li><b>명세서와 대조</b>: 급여 탭 "명세서와 대조"를 펼칩니다. ① <b>직접 입력</b>: 보고 있는 달 명세서의 급여총액만 넣어도 차이와 짐작되는 원인(시급×0.5h = 오전·오후 바뀐 날 등)이 나오고, 근무내역 일수까지 넣으면 어느 줄이 다른지와 달력 고칠 곳을 짚어 줍니다. "청원+유급+절유급" 칸에는 명세서의 청원일수, 유급/유결, 절유급일을 모두 더해서 넣습니다. 대조 결과는 급여·상여 모두 맨 아래 "대조 지우기"로 지웁니다(달력은 그대로). ② <b>PDF 읽기</b>: 회사 급여 명세서 PDF(PAY_…)를 고르면 그 달로 넘어가 일수·항목별 금액을 계산기와 나란히 보여 주고, 상여 명세서 PDF(BNS_…)는 상여총액을 바로 맞춰 봅니다. 파일은 폰 안에서만 읽고 보내지 않으며, 처음 한 번은 읽기 도구를 인터넷에서 받습니다. 사진·캡처는 안 됩니다.</li>
+<li><b>명세서와 대조</b>: 급여 탭 "명세서와 대조"를 펼칩니다. ① <b>직접 입력</b>: 보고 있는 달 명세서의 급여총액만 넣어도 차이와 짐작되는 원인(시급×0.5h = 오전·오후 바뀐 날 등)이 나오고, 근무내역 일수까지 넣으면 어느 줄이 다른지와 달력 고칠 곳을 짚어 줍니다. "청원+유급+절유급" 칸에는 명세서의 청원일수, 유급/유결, 절유급일을 모두 더해서 넣습니다. 대조 결과는 급여·상여 모두 맨 아래 "대조 지우기"로 지웁니다(달력은 그대로). ② <b>PDF 읽기</b>: 회사 급여 명세서 PDF(PAY_…)를 고르면 그 달로 넘어가 일수·항목별 금액을 계산기와 나란히 보여 주고, 상여 명세서 PDF(BNS_…)는 상여총액을 바로 맞춰 봅니다. 계산기와 다른 달은 <b>"이 명세서로 달력 채우기"</b>가 나옵니다. 누르면 오전·오후·연차·유급·절유급·심야·추가근무 일수와 교육·연차·견습·이월 금액이 명세서대로 들어갑니다. 명세서에는 며칠인지가 적혀 있지 않아 <b>날짜는 어림</b>이니, 아는 날짜는 달력에서 고치세요. 이미 입력한 달은 지우기 전에 한 번 더 묻고, "되돌리기"로 취소됩니다. 파일은 폰 안에서만 읽고 보내지 않으며, 처음 한 번은 읽기 도구를 인터넷에서 받습니다. 사진·캡처는 안 됩니다.</li>
 <li><b>명세서와 맞춰 봤음</b>: 고칠 게 없어 달력에 아무것도 안 칠했는데 명세서와 맞은 달은, 달력 아래 "이 달은 명세서와 맞춰 봤음"을 체크하면 그 달에도 ●이 붙습니다. 계산은 바뀌지 않습니다.</li>
 <li><b>연도별 인상률 칸</b>: 아직 오지 않은 해(올해 다음 해부터)의 인상률·실제 반영 달 칸은 숨겨 두었다가 그 해가 되면 나타납니다.</li>
 <li><b>보는 달 고정 줄</b>: 맨 위 탭 바로 아래에 지금 보는 연·월이 늘 붙어 있습니다(급여·비교·소급분 탭). 그 아래 줄에는 왼쪽부터 입사 연월 · 그 달 호봉 · 시급(인상이 늦게 반영된 달은 "인상 전" 표시), 그 달 <b>급여 예상</b>이 나옵니다. 급여 예상을 누르면 내역으로 갑니다. « » 는 한 해씩, ‹ › 는 한 달씩 옮기고, 가운데 "○년 ○월"을 누르면 작은 달 고르기 칸(연도 ‹ › + 1~12월)이 열립니다. 입력한 달에는 ●이 붙습니다.</li>
@@ -823,7 +825,7 @@ function readSet(paid){
 }
 
 function renderCal(){
-  try{ybSync();$('monOk').checked=!!monR().ok;}catch(e){}$('mtitle').innerHTML=`${Y}년 ${M+1}월${monEd(Y,M)?'<i class="edot" title="근무를 입력한 달" aria-label="입력함">●</i>':''}`;if(!$('mPanel').hidden)mpFill();
+  try{ybSync();$('monOk').checked=!!monR().ok;$('estN').hidden=!monR().est;}catch(e){}$('mtitle').innerHTML=`${Y}년 ${M+1}월${monEd(Y,M)?'<i class="edot" title="근무를 입력한 달" aria-label="입력함">●</i>':''}`;if(!$('mPanel').hidden)mpFill();
   const n=ndays(),first=new Date(Y,M,1).getDay(),auto=autoShift();
   $('dowrow').innerHTML=DOW.map((x,i)=>`<div class="dow${i===0?' sun':''}">${x}</div>`).join('');
   let h='';
@@ -1117,7 +1119,7 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day[data-d]');if(b)apply(+b.dataset.d);});
 $('first').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=mon();m.first=b.dataset.v;m.firstSet=true;render();toast('이 달부터 뒤 달까지 오전·오후가 이어서 채워집니다');});
 $('carry').addEventListener('input',e=>{const v=parseFloat(e.target.value),m=mon();delete m.carry;if(v>0)m.carryAmt=v;else delete m.carryAmt;renderOut();save();});$('carry').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>0&&v<1000)toast('명세서에 적힌 금액(원)을 그대로 넣으세요');});
-$('clear').addEventListener('click',()=>{const m=mon();m.d={};m.hol={};m.carry=0;delete m.carryAmt;render();toast('이 달을 처음 상태로 되돌렸습니다');});
+$('clear').addEventListener('click',()=>{const m=mon();m.d={};m.hol={};m.carry=0;delete m.carryAmt;delete m.est;render();toast('이 달을 처음 상태로 되돌렸습니다');});
 $('prev').addEventListener('click',()=>{M--;if(M<0){M=11;Y--;}syncWage();render();});
 $('next').addEventListener('click',()=>{M++;if(M>11){M=0;Y++;}syncWage();render();});
 function monEd(y,m){const mm=st.m[`${y}-${pad(m+1)}`];return !!mm&&!!(mm.ok||Object.keys(mm.d||{}).length||Object.keys(mm.hol||{}).length||mm.carry||mm.carryAmt||mm.edu||mm.ann||mm.eduAmt||mm.annAmt||mm.trnAmt||mm.etcAmt||mm.bgW||isFirstSet(mm));}
@@ -1139,7 +1141,7 @@ function mpFill(y){const ys=$('mpYear');if(!ys.options.length)for(let k=2015;k<=
 function mpOpen(on){$('mPanel').hidden=!on;$('mtBtn').setAttribute('aria-expanded',String(on));if(on)mpFill();}
 $('yrsBox').addEventListener('toggle',()=>{try{renderYears()}catch(e){}});
 $('yrsRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-yy]');if(!tr)return;Y=+tr.dataset.yy;syncWage();render();});
-function hsGo(d){const n=HI+d;if(n<0||n>=HS.length)return;HI=n;HLOCK=true;try{st=JSON.parse(HS[HI]);try{localStorage.setItem(KEY,HS[HI])}catch(e){}fillSet();syncWage();render();}finally{HLOCK=false;}hsBtns();toast('되돌렸습니다');}
+function hsGo(d){const n=HI+d;if(n<0||n>=HS.length)return;HI=n;HLOCK=true;try{st=JSON.parse(HS[HI]);try{localStorage.setItem(KEY,HS[HI])}catch(e){}cmKey='';fillSet();syncWage();render();}finally{HLOCK=false;}hsBtns();toast('되돌렸습니다');}
 document.querySelector('.ymbar').addEventListener('click',e=>{const b=e.target.closest('[data-yb]');if(!b)return;let k=Y*12+M+ +b.dataset.yb;k=Math.min(2035*12+11,Math.max(2015*12,k));Y=Math.floor(k/12);M=k%12;syncWage();render();});
 function ybOpen(on){$('ybPanel').hidden=!on;$('ybBtn').setAttribute('aria-expanded',String(on));if(on){ybPY=Y;ybFill();}}
 $('ybBtn').addEventListener('click',()=>ybOpen($('ybPanel').hidden));
@@ -1181,7 +1183,73 @@ function renderCmp(c,rp,Sp){const key=mk(),sl=(st.m[key]||{}).slip||{};
     h+='<table><tbody><tr><td><b>항목</b></td><td class="n"><b>명세서</b></td><td class="n"><b>계산기</b></td></tr>'+ir.map(([n,a,b])=>`<tr class="${Math.abs((a||0)-b)>1?'bad':''}"><td>${n}</td><td class="n">${fmt(a||0)}</td><td class="n">${fmt(b)}</td></tr>`).join('')+'</tbody></table>';}
   if(Math.abs(d)>1&&!bad)h+=`<p class="note" style="margin:8px 0 0"><b>짐작되는 원인</b> (시급 ${fmt(W)}원)</p><ul class="cmhint">${cmHints(d,W).map(x=>`<li>${x}</li>`).join('')}</ul>`;
   if(Math.abs(d)<=1&&!monR().ok)h+=`<div class="row2"><button type="button" class="ghost" id="cmOkB">"명세서와 맞춰 봤음" 체크하기</button></div>`;
-  out.innerHTML=h;const ob=$('cmOkB');if(ob)ob.onclick=()=>{mon().ok=true;save();render();};}
+  const pf=sl.src==='pdf'&&!monR().est&&(Math.abs(d)>1||bad);
+  out.innerHTML=(pf?`<div id="pfBox"><button type="button" class="pfb" data-pf="go">이 명세서로 달력 채우기</button><p class="note" style="margin:6px 0 0">일수·금액은 명세서대로, <b>며칠인지는 어림</b>으로 칠합니다.</p></div>`:'')+h;const ob=$('cmOkB');if(ob)ob.onclick=()=>{mon().ok=true;save();render();};}
+// 명세서 PDF로 달력 채우기: 일수·금액은 명세서대로, 며칠인지는 명세서에 없어 어림
+const pfHas=m=>!!m&&!!(m.ok||Object.values(m.d||{}).some(e=>e&&(e.s||e.sim||e.sub))||m.carry||m.carryAmt||m.edu||m.ann||m.eduAmt||m.annAmt||m.trnAmt||m.etcAmt||m.bgW);
+function pdfFill(){
+  const m=mon(),sl=m.slip,it=sl.items||{},W=paidW(Y,M),n=ndays(),q=k=>Math.max(0,Math.round(+sl[k]||0));
+  const nk=M===11?[Y+1,0]:[Y,M+1],ns0=startShift(nk[0],nk[1]),me=mk(),others=Object.keys(st.m).filter(k=>k!==me);
+  const later=others.some(k=>k>me&&pfHas(st.m[k])),chain=others.some(k=>pfHas(st.m[k])||isFirstSet(st.m[k]))||isFirstSet(m)||!!st.set.fix;
+  const WD=[],RD=[],JD=[],tr={};for(let d=1;d<=n;d++){const e=(m.d||{})[d];if(e&&e.tr)tr[d]={tr:true};if(preJoin(d))continue;const t=dtype(d);(t==='work'?WD:t==='rest'?RD:JD).push(d);}
+  for(const k of ['carry','carryAmt','edu','eduAmt','ann','annAmt','trnAmt','etcAmt','bgW','ns','ok'])delete m[k];
+  const moved=[];let etc=+sl.etc||0;if(etc)moved.push('기타수당');
+  if(it['교육수당']>0)m.eduAmt=it['교육수당'];if(it['연차수당']>0)m.annAmt=it['연차수당'];if(it['견실습비']>0)m.trnAmt=it['견실습비'];
+  if(it['명절수당']>0&&!MYEONG[me]){etc+=it['명절수당'];moved.push('명절수당');}
+  {const v=it['무사고'];if(v!=null){let on=v===210000;if(v>0&&!on){etc+=v;moved.push('무사고');}if(on!==!!st.set.nosafe)m.ns=on;}}
+  let shn=0;{const v=it['SHFT근무']||0,u=Math.round(W*15);if(v>0){shn=Math.floor((v+2)/u);const r=v-Math.round(W*15*shn);if(r>2){etc+=r;moved.push('쉬프트 남은 금액');}}}
+  if(etc>0)m.etcAmt=etc;
+  const am=q('am'),pm=q('pm'),la=q('la'),yu=q('yu'),N=am+pm+la+yu,subs=Math.max(0,N-WD.length),K=Math.max(0,WD.length-N),jd=q('jda')+q('jdp'),jl=sl.juhu!=null?Math.max(0,JD.length-q('juhu')):0;
+  const lastOff=Math.max(0,...RD,...JD),inLast=d=>d>lastOff;
+  const build=o=>{
+    if(o.alt){m.first=flip(o.f0);m.firstSet=true;}
+    const auto=autoShift(),D={};for(const d in tr)D[d]={...tr[d]};const put=(d,x)=>{D[d]={...(D[d]||{}),...x};};
+    let free=WD.slice();const cut=d=>{free=free.filter(x=>x!==d);};
+    const hol=free.filter(isHol);if(o.g+o.hl>hol.length)return null;
+    const lv=[...Array(la).fill('la'),...Array(yu-o.g).fill('yu')];
+    for(const d of hol.splice(0,o.g)){put(d,{s:'off'});cut(d);}
+    for(const d of hol.splice(0,o.hl)){put(d,{s:lv.pop()});cut(d);}
+    if(K&&o.kind!=='off'){const KM=o.nm;for(let i=0;i<K-KM;i++)lv.unshift('off');let grp=JD.map(j=>free.filter(d=>d<j&&d>=j-6)).filter(a=>a.length).map(a=>o.va%2?a.reverse():a);{const z=(o.va>>1)%(grp.length||1);grp=[...grp.slice(z),...grp.slice(0,z)];}const tail=free.filter(d=>!JD.some(j=>d<j&&d>=j-6)),use=[];
+      const G=grp.slice(0,jl);for(const a of G)if(use.length<KM)use.push(a[0]);for(const a of G)for(const d of a)if(use.length<KM&&!use.includes(d))use.push(d);
+      for(const d of tail)if(use.length<KM)use.push(d);for(const a of grp)for(const d of a)if(use.length<KM&&!use.includes(d))use.push(d);
+      for(const d of use){put(d,{s:o.kind});cut(d);}}
+    else for(let i=0;i<K;i++)lv.unshift('off');
+    const pick=t=>{const a=free.filter(d=>auto[d]===t&&!D[d]?.s);a.sort((x,y)=>(isHol(x)-isHol(y))||(inLast(x)-inLast(y))||x-y);return a[0];};
+    let a=free.filter(d=>auto[d]==='am').length;const x=Math.min(lv.length,Math.max(0,a-am));
+    for(let i=0;i<lv.length;i++){let t=i<x?'am':'pm',d=pick(t);if(d==null)d=pick(flip(t));if(d==null)return null;if(isHol(d)&&lv[i]==='off')return null;put(d,{s:lv[i]});cut(d);}
+    a=free.filter(d=>auto[d]==='am').length;const sa=Math.min(subs,Math.max(0,am-a));let f=am-a-sa;const fl=Math.abs(f);
+    while(f){const d=pick(f>0?'pm':'am');if(d==null)return null;put(d,{s:f>0?'am':'pm'});f+=f>0?-1:1;}
+    const rh=RD.filter(isHol),rn=RD.filter(d=>!isHol(d)),jj=[...JD.filter(d=>!isHol(d)),...JD.filter(isHol)];
+    for(const s of [...Array(q('hda')).fill('am'),...Array(q('hdp')).fill('pm')]){const d=jj.shift();if(d==null)return null;put(d,{s});}
+    let i=0;for(const s of [...Array(q('jda')).fill('am'),...Array(q('jdp')).fill('pm')]){const d=(i++<o.jh?rh:rn).shift();if(d==null)return null;put(d,{s});}
+    const sb=[];for(i=0;i<subs;i++){const d=i<o.sh?rh.shift():(rn.shift()??jj.shift());if(d==null)return null;put(d,{s:i<sa?'am':'pm',sub:true});sb.push(d);}
+    for(i=0;i<shn;i++){const d=rn.shift()??jj.shift()??rh.shift();if(d==null)return null;put(d,{s:'sh'});}
+    const wk=[...free,...sb],ty=d=>(D[d]&&D[d].s)||auto[d],nd=wk.filter(d=>ty(d)==='pm').concat(wk.filter(d=>ty(d)==='am'));if(q('sim')>nd.length)return null;
+    for(i=0;i<q('sim');i++)put(nd[Math.floor(i*nd.length/q('sim'))],{sim:true});
+    return {D,fl};};
+  const first0=m.first,fs0=m.firstSet,f0=startShift(Y,M);let best=null;
+  const hw=WD.filter(isHol).length,rhn=RD.filter(isHol).length,gs=sl.jy!=null?[Math.min(sl.jy,yu)]:Array.from({length:Math.min(yu,hw)+1},(_,i)=>i);
+  for(const alt of chain?[false]:[false,true])for(const kind of K?['off','mu','bg']:['off'])for(const g of gs)for(let hl=0;hl<=Math.min(la+yu-g,hw);hl++)for(let jh=0;jh<=Math.min(jd,rhn);jh++)for(let sh=0;sh<=Math.min(subs,rhn-jh);sh++)for(let nm=kind==='off'?0:K;nm>=(kind==='off'?0:1);nm--)for(let va=0;va<(kind==='mu'?10:1);va++){if(best&&best.v[0]===0&&best.v[1]===0&&best.v[2]===0&&!best.v[3])break;
+    m.first=first0;m.firstSet=fs0;delete m.carryAmt;const b=build({alt,f0,kind,g,hl,jh,sh,nm,va});if(!b)continue;m.d=b.D;let c=counts(),rp=calc('now',c,readSet(true));
+    if(it['휴일근로']!=null){const r=it['휴일근로']-rp.L.filter(l=>/^(휴일|전일)근무/.test(l[0])).reduce((a,l)=>a+l[1],0);if(r>1){m.carryAmt=r;c=counts();rp=calc('now',c,readSet(true));}}
+    const cv={am:c.am,pm:c.pm,la:c.la,yu:c.yu,hda:c.hdam,hdp:c.hdpm,jda:c.jdam,jdp:c.jdpm,sim:c.sim,juhu:c.juhu};let bad=0;for(const k in cv)if(sl[k]!=null)bad+=Math.abs(sl[k]-cv[k]);
+    const df=Math.abs(sl.tot-rp.pay),v=[bad,df<=1?0:df,b.fl,alt?1:0];if(!best||(()=>{for(let i=0;i<4;i++)if(v[i]!==best.v[i])return v[i]<best.v[i];return false;})())best={v,D:b.D,first:m.first,fs:m.firstSet,carry:m.carryAmt,kind,nm,d:sl.tot-rp.pay};}
+  if(!best)return null;
+  m.d=best.D;m.first=best.first;if(best.fs)m.firstSet=true;else delete m.firstSet;if(best.carry)m.carryAmt=best.carry;else delete m.carryAmt;m.est=true;
+  if(later&&startShift(nk[0],nk[1])!==ns0){const k=`${nk[0]}-${pad(nk[1]+1)}`,x=st.m[k]||(st.m[k]={first:'am',d:{},hol:{}});x.first=ns0;x.firstSet=true;}
+  if(best.carry)moved.push('이월');
+  return {d:best.d,bad:best.v[0],K,nm:best.nm,kind:best.kind,moved};}
+const PFK={off:'강집',mu:'무급',bg:'유급병가'};
+$('cmOut').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;
+  if(b.dataset.pf==='no'){render();return;}
+  if(b.dataset.pf==='go'&&pfHas(monR())){$('pfBox').innerHTML=`<p class="note" style="margin:0 0 8px"><b style="color:var(--red)">이 달에 이미 넣은 근무·금액이 지워지고</b> 명세서로 다시 채워집니다. 직접 넣은 날짜가 맞다면 취소하세요.</p><div class="row2" style="margin-top:0"><button type="button" class="ghost" data-pf="no">취소</button><button type="button" class="ghost" data-pf="yes">지우고 채우기</button></div>`;return;}
+  const keep=JSON.stringify(st);let r=null;try{r=pdfFill();}catch(x){console.error(x);}
+  if(!r){st=JSON.parse(keep);render();toast('명세서 일수를 이 달 달력에 맞춰 넣지 못했습니다. 휴무일·주휴일 요일을 확인하세요');return;}
+  HT=0;fillSet();syncWage();render();
+  if(cmMode!=='pdf')document.querySelector('#cmSeg [data-cm=pdf]').click();
+  $('cmPdfMsg').innerHTML=(Math.abs(r.d)<=1&&!r.bad?'<b style="color:var(--teal)">✓ 달력에 채웠고 총액이 원 단위까지 같습니다.</b>':`<b>달력에 채웠습니다.</b> ${Math.abs(r.d)>1?`아직 <b style="color:var(--red)">${fmt(Math.abs(r.d))}원</b> 다릅니다. `:''}아래 빨간 줄을 확인하세요.`)+'<br>명세서에는 며칠인지가 없어 <b>날짜는 어림</b>입니다.'+(r.K?` 일수가 모자란 ${r.K}일은 ${[r.kind!=='off'?`"${PFK[r.kind]}" ${r.nm}일`:'',r.kind==='off'?`"강집" ${r.K}일`:r.K>r.nm?`"강집" ${r.K-r.nm}일`:''].filter(Boolean).join(', ')}로 넣었으니, 실제가 무급·병가·강집 중 무엇인지 확인하세요.`:'')+(r.moved.length?` 금액 칸에 넣은 것: ${r.moved.map(x=>x==='이월'?'전달 이월':x+'(기타 수당 칸)').join(', ')}.`:'')+' 취소하려면 달력 아래 "되돌리기"를 누르세요.';
+  toast('명세서대로 달력을 채웠습니다');$('cmpBox').scrollIntoView({block:'nearest'});});
+$('estOff').addEventListener('click',()=>{delete mon().est;save();render();});
 document.querySelectorAll('#cmHand [data-k]').forEach(i=>i.addEventListener('input',()=>{const m=mon(),sl=m.slip||(m.slip={});const v=i.value.trim();if(v==='')delete sl[i.dataset.k];else sl[i.dataset.k]=+v;if(sl.src==='pdf'&&i.dataset.k==='tot')delete sl.items;if(!Object.keys(sl).filter(k=>k!=='src').length)delete m.slip;save();renderOut();}));
 $('cmClr').addEventListener('click',()=>{if(monR().slip){delete mon().slip;save();}cmKey='';render();toast('대조 내용을 지웠습니다. 달력은 그대로입니다');$('cmpBox').scrollIntoView({block:'nearest'});});
 $('cmSeg').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b)return;cmMode=b.dataset.cm;$('cmSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('cmHand').hidden=cmMode!=='hand';$('cmPdf').hidden=cmMode!=='pdf';cmClrSync();});
@@ -1192,7 +1260,7 @@ $('cmFile').addEventListener('change',async e=>{const f=e.target.files[0];e.targ
     if(r.kind==='상여'){let py=r.y,pm=r.m;if(pm>11){pm=0;py++;}const sy=Y,sm=M;Y=py;M=pm;const calcB=Math.round(bonusFor(py,pm,true));Y=sy;M=sm;const tb=r.v('상여총액')??r.v('상여금');const b1=r.v('월기본급1'),b2=r.v('월기본급2');const dd=(tb||0)-calcB;
       msg.innerHTML=`<b>${r.y}년 ${r.m}월 상여 명세서</b> (${pm+1}월 말 지급, ${r.m===1?12:r.m-1}~${r.m}월분)<br>명세서 상여총액 <b>${fmt(tb||0)}원</b> · 계산기 <b>${fmt(calcB)}원</b><br>`+(Math.abs(dd)<=1?'<span style="color:var(--teal);font-weight:700">✓ 원 단위까지 같습니다</span>':`차이 <b style="color:var(--red)">${dd>0?'+':'−'}${fmt(Math.abs(dd))}원</b>`)+(b1!=null?`<br><small>명세서 월기본급 ${fmt(b1)} + ${fmt(b2||0)} ÷ 2</small>`:'');cmBon=true;cmClrSync();return;}
     const items={};for(const [n] of CMI){const v=r.v(n);if(v!=null)items[n]=v;}
-    const sl={src:'pdf',tot:r.v('급여총액'),am:r.v('정상오전'),pm:r.v('정상오후'),la:r.v('연차사용'),yu:(r.v('청원일수')||0)+(r.v('유급/유결')||0)+(r.v('절유급일')||0),hda:r.v('휴일오전'),hdp:r.v('휴일오후'),jda:r.v('전일오전'),jdp:r.v('전일오후'),sim:r.v('심야일수'),juhu:r.v('주휴발생'),wage:r.v('시급'),items};for(const k in sl)if(sl[k]==null)delete sl[k];
+    const sl={src:'pdf',tot:r.v('급여총액'),am:r.v('정상오전'),pm:r.v('정상오후'),la:r.v('연차사용'),yu:(r.v('청원일수')||0)+(r.v('유급/유결')||0)+(r.v('절유급일')||0),hda:r.v('휴일오전'),hdp:r.v('휴일오후'),jda:r.v('전일오전'),jdp:r.v('전일오후'),sim:r.v('심야일수'),juhu:r.v('주휴발생'),wage:r.v('시급'),jy:r.v('절유급일'),etc:(r.v('기타수당1')||0)+(r.v('당직수당')||0),items};for(const k in sl)if(sl[k]==null)delete sl[k];
     if(!(sl.tot>0)){msg.textContent='급여총액을 찾지 못했습니다. 직접 입력으로 넣어 주세요.';return;}
     Y=r.y;M=r.m-1;cmKey='';mon().slip=sl;save();syncWage();render();msg.innerHTML=`<b>${r.y}년 ${r.m}월 급여 명세서</b>를 읽어 그 달로 넘어갔습니다. 아래에서 항목별로 확인하세요.`;
   }catch(err){msg.textContent='PDF를 읽지 못했습니다. 인터넷 연결을 확인하거나(처음 한 번 읽기 도구를 받아야 함) 직접 입력을 쓰세요.';}});
